@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS System Administrator Learning Path - Tutorials Dojo & TechKubo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                filter: drop-shadow(0 0 8px rgba(255, 153, 0, 0.6));
+            }
+            50% { 
+                filter: drop-shadow(0 0 15px rgba(255, 153, 0, 1));
+            }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes particles {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1106 0%, #2d1b0e 50%, #3d2710 100%);
+            color: #fff3e0;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 153, 0, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 193, 7, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 87, 34, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: 
+                linear-gradient(rgba(255, 153, 0, 0.05) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(255, 153, 0, 0.05) 2px, transparent 2px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #ff9900;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            box-shadow: 0 0 10px rgba(255, 153, 0, 0.8);
+        }
+
+        .particle:nth-child(1) { left: 10%; animation: particles 15s linear infinite; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation: particles 18s linear infinite; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 30%; animation: particles 12s linear infinite; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 40%; animation: particles 20s linear infinite; animation-delay: 1s; }
+        .particle:nth-child(5) { left: 50%; animation: particles 16s linear infinite; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 60%; animation: particles 14s linear infinite; animation-delay: 5s; }
+        .particle:nth-child(7) { left: 70%; animation: particles 19s linear infinite; animation-delay: 2s; }
+        .particle:nth-child(8) { left: 80%; animation: particles 17s linear infinite; animation-delay: 4s; }
+        .particle:nth-child(9) { left: 90%; animation: particles 13s linear infinite; animation-delay: 1s; }
+        .particle:nth-child(10) { left: 15%; animation: particles 21s linear infinite; animation-delay: 6s; }
+
+        .nav-header {
+            background: rgba(26, 17, 6, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 153, 0, 0.3);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff9900 0%, #ffc107 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: #fff3e0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            display: block;
+        }
+
+        .nav-link:hover {
+            color: #ff9900;
+            text-shadow: 0 0 10px rgba(255, 153, 0, 0.5);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(45, 27, 14, 0.95);
+            backdrop-filter: blur(10px);
+            min-width: 280px;
+            border: 1px solid rgba(255, 153, 0, 0.3);
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            margin-top: 0.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            padding: 0.75rem 1.5rem;
+            display: block;
+            color: #fff3e0;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(255, 153, 0, 0.2);
+            padding-left: 2rem;
+            color: #ff9900;
+        }
+
+        .main-content {
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            background: linear-gradient(135deg, #ff9900 0%, #ffc107 50%, #ff5722 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+            margin-bottom: 15px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            color: #ffcc80;
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .flowchart-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .node {
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .node:hover .node-bg {
+            fill: url(#nodeGradientHover);
+        }
+
+        .node:hover .node-border {
+            stroke: #ff9900;
+            stroke-width: 3;
+        }
+
+        .node:hover {
+            transform: translateY(-5px);
+        }
+
+        .node-bg {
+            transition: all 0.4s ease;
+        }
+
+        .node-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            fill: #fff3e0;
+            pointer-events: none;
+        }
+
+        .node-desc {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            fill: #ffcc80;
+            pointer-events: none;
+        }
+
+        .node-icon {
+            font-size: 28px;
+            pointer-events: none;
+        }
+
+        .connection {
+            stroke: #ff9900;
+            stroke-width: 3;
+            fill: none;
+            stroke-linecap: square;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 8px rgba(255, 153, 0, 0.6));
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        .arrow {
+            fill: #ff9900;
+            filter: drop-shadow(0 0 5px rgba(255, 153, 0, 0.8));
+        }
+
+        .phase-label {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            fill: #ff9900;
+        }
+
+        .phase-bg {
+            fill: rgba(255, 153, 0, 0.1);
+            stroke: #ff9900;
+            stroke-width: 2;
+            rx: 12;
+        }
+
+        .link-overlay {
+            position: fixed;
+            background: linear-gradient(135deg, rgba(45, 27, 14, 0.95) 0%, rgba(61, 39, 16, 0.95) 100%);
+            border: 2px solid #ff9900;
+            border-radius: 16px;
+            padding: 30px;
+            display: none;
+            z-index: 1000;
+            min-width: 380px;
+            max-width: 520px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 153, 0, 0.3);
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            backdrop-filter: blur(10px);
+        }
+
+        .link-overlay.active {
+            display: block;
+            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -45%) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .overlay-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fff3e0;
+            border-bottom: 2px solid rgba(255, 153, 0, 0.3);
+            padding-bottom: 12px;
+        }
+
+        .overlay-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .overlay-link {
+            padding: 14px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: left;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95em;
+            border: 1px solid transparent;
+        }
+
+        .overlay-link::before {
+            content: '→';
+            font-size: 1.2em;
+            transition: transform 0.3s;
+        }
+
+        .overlay-link:hover::before {
+            transform: translateX(5px);
+        }
+
+        .link-free {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.15) 0%, rgba(56, 142, 60, 0.15) 100%);
+            color: #4caf50;
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+
+        .link-free:hover {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.25) 0%, rgba(56, 142, 60, 0.25) 100%);
+            border-color: #4caf50;
+            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.3);
+            transform: translateX(5px);
+        }
+
+        .link-premium {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.15) 0%, rgba(255, 160, 0, 0.15) 100%);
+            color: #ffc107;
+            border-color: rgba(255, 193, 7, 0.3);
+        }
+
+        .link-premium:hover {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.25) 0%, rgba(255, 160, 0, 0.25) 100%);
+            border-color: #ffc107;
+            box-shadow: 0 4px 20px rgba(255, 193, 7, 0.3);
+            transform: translateX(5px);
+        }
+
+        .link-video {
+            background: linear-gradient(135deg, rgba(255, 87, 34, 0.15) 0%, rgba(244, 67, 54, 0.15) 100%);
+            color: #ff5722;
+            border-color: rgba(255, 87, 34, 0.3);
+        }
+
+        .link-video:hover {
+            background: linear-gradient(135deg, rgba(255, 87, 34, 0.25) 0%, rgba(244, 67, 54, 0.25) 100%);
+            border-color: #ff5722;
+            box-shadow: 0 4px 20px rgba(255, 87, 34, 0.3);
+            transform: translateX(5px);
+        }
+
+        .link-lab {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.15) 0%, rgba(30, 136, 229, 0.15) 100%);
+            color: #2196f3;
+            border-color: rgba(33, 150, 243, 0.3);
+        }
+
+        .link-lab:hover {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.25) 0%, rgba(30, 136, 229, 0.25) 100%);
+            border-color: #2196f3;
+            box-shadow: 0 4px 20px rgba(33, 150, 243, 0.3);
+            transform: translateX(5px);
+        }
+
+        .close-overlay {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+            border: 1px solid rgba(244, 67, 54, 0.5);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-overlay:hover {
+            background: rgba(244, 67, 54, 0.4);
+            border-color: #f44336;
+            transform: rotate(90deg);
+            box-shadow: 0 0 15px rgba(244, 67, 54, 0.5);
+        }
+
+        .provider-badge {
+            font-size: 0.75em;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .badge-td {
+            background: rgba(255, 153, 0, 0.2);
+            color: #ffb74d;
+            border: 1px solid rgba(255, 153, 0, 0.4);
+        }
+
+        .badge-tk {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffd54f;
+            border: 1px solid rgba(255, 193, 7, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            svg {
+                overflow-x: auto;
+            }
+
+            .link-overlay {
+                min-width: 90%;
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <nav class="nav-header">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Tutorials Dojo</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="https://tutorialsdojo.com/about-us/" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="https://tutorialsdojo.com/blog/" class="nav-link">Blog</a></li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Playgrounds ▾</a>
+                    <div class="dropdown-content">
+                        <a href="https://portal.tutorialsdojo.com/courses/sql-for-beginners-with-hands-on-labs/">SQL for Beginners</a>
+                        <a href="https://portal.tutorialsdojo.com/courses/linux-for-beginners-with-hands-on-labs/">Linux for Beginners</a>
+                        <a href="https://portal.tutorialsdojo.com/courses/python-for-beginners-with-hands-on-labs/">Python for Beginners</a>
+                        <a href="https://portal.tutorialsdojo.com/courses/playcloud-sandbox-aws/">PlayCloud Sandbox AWS</a>
+                        <a href="https://portal.tutorialsdojo.com/lab-library">Lab Library</a>
+                        <a href="https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/">CodeQuest AI Labs</a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Cheat Sheets ▾</a>
+                    <div class="dropdown-content">
+                        <a href="https://tutorialsdojo.com/aws-cheat-sheets/">AWS Cheat Sheets</a>
+                        <a href="https://tutorialsdojo.com/links-to-all-aws-cheat-sheets/">Other Cheat Sheets</a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Practice Exams ▾</a>
+                    <div class="dropdown-content">
+                        <a href="https://portal.tutorialsdojo.com/product-category/free-practice-exams/">Free</a>
+                        <a href="https://portal.tutorialsdojo.com/product-category/aws/aws-practice-exams/">Premium</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>AWS System Administrator Learning Path</h1>
+            <p>Master AWS system administration with resources from Tutorials Dojo and TechKubo</p>
+        </div>
+
+        <div class="flowchart-container">
+            <svg viewBox="0 0 1400 5400" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="nodeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#3d2710;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#4e342e;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="nodeGradientHover" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#e65100;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ff6f00;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+
+                <!-- PHASE 1: FOUNDATION -->
+                <rect class="phase-bg" x="450" y="20" width="500" height="50" />
+                <text class="phase-label" x="700" y="52" text-anchor="middle">Phase 1: Foundation Skills</text>
+
+                <!-- Start vertical -->
+                <path class="connection" d="M 700 70 L 700 140" />
+                <polygon class="arrow" points="700,145 695,135 705,135" />
+
+                <!-- Linux (Left) -->
+                <g class="node" onclick="showLinks('linux')">
+                    <rect class="node-bg" x="150" y="150" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="150" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="170" y="195">🐧</text>
+                    <text class="node-text" x="220" y="185" font-size="15">Linux & Shell</text>
+                    <text class="node-desc" x="220" y="210">OS fundamentals</text>
+                    <text class="node-desc" x="220" y="230" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- Horizontal to left, then down -->
+                <path class="connection" d="M 700 140 L 290 140 L 290 150" />
+                <polygon class="arrow" points="290,155 285,145 295,145" />
+
+                <!-- Down from Linux, then horizontal right -->
+                <path class="connection" d="M 290 250 L 290 310 L 1110 310 L 1110 330" />
+                <polygon class="arrow" points="1110,335 1105,325 1115,325" />
+
+                <!-- SQL (Right) -->
+                <g class="node" onclick="showLinks('sql')">
+                    <rect class="node-bg" x="970" y="330" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="330" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="990" y="375">🗄️</text>
+                    <text class="node-text" x="1040" y="365" font-size="15">SQL & Databases</text>
+                    <text class="node-desc" x="1040" y="390">Database basics</text>
+                    <text class="node-desc" x="1040" y="410" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- Down from SQL, then horizontal left -->
+                <path class="connection" d="M 1110 430 L 1110 490 L 290 490 L 290 510" />
+                <polygon class="arrow" points="290,515 285,505 295,505" />
+
+                <!-- Python (Left) -->
+                <g class="node" onclick="showLinks('python')">
+                    <rect class="node-bg" x="150" y="510" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="510" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="170" y="555">🐍</text>
+                    <text class="node-text" x="220" y="545" font-size="15">Python Scripting</text>
+                    <text class="node-desc" x="220" y="570">Automation</text>
+                    <text class="node-desc" x="220" y="590" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- Down from Python, then horizontal right -->
+                <path class="connection" d="M 290 610 L 290 670 L 1110 670 L 1110 690" />
+                <polygon class="arrow" points="1110,695 1105,685 1115,685" />
+
+                <!-- Networking (Right) -->
+                <g class="node" onclick="showLinks('networking')">
+                    <rect class="node-bg" x="970" y="690" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="690" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="990" y="735">🌐</text>
+                    <text class="node-text" x="1040" y="725" font-size="15">Networking</text>
+                    <text class="node-desc" x="1040" y="750">TCP/IP, DNS</text>
+                    <text class="node-desc" x="1040" y="770" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- PHASE 2: AWS FUNDAMENTALS -->
+                <path class="connection" d="M 1110 790 L 1110 830 L 700 830 L 700 850" />
+                <polygon class="arrow" points="700,855 695,845 705,845" />
+
+                <rect class="phase-bg" x="400" y="860" width="600" height="50" />
+                <text class="phase-label" x="700" y="892" text-anchor="middle">Phase 2: AWS Cloud Fundamentals</text>
+
+                <path class="connection" d="M 700 910 L 700 970" />
+                <polygon class="arrow" points="700,975 695,965 705,965" />
+
+                <!-- Cloud Practitioner (Center) -->
+                <g class="node" onclick="showLinks('clf')">
+                    <rect class="node-bg" x="560" y="970" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="560" y="970" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="580" y="1015">☁️</text>
+                    <text class="node-text" x="630" y="1005" font-size="15">Cloud Practitioner</text>
+                    <text class="node-desc" x="630" y="1030">CLF-C02</text>
+                    <text class="node-desc" x="630" y="1050" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- PHASE 3: CORE SERVICES -->
+                <path class="connection" d="M 700 1070 L 700 1140" />
+                <polygon class="arrow" points="700,1145 695,1135 705,1135" />
+
+                <rect class="phase-bg" x="450" y="1150" width="500" height="50" />
+                <text class="phase-label" x="700" y="1182" text-anchor="middle">Phase 3: AWS Core Services</text>
+
+                <!-- Horizontal to left, then down -->
+                <path class="connection" d="M 700 1200 L 290 1200 L 290 1270" />
+                <polygon class="arrow" points="290,1275 285,1265 295,1265" />
+
+                <!-- EC2 (Left) -->
+                <g class="node" onclick="showLinks('ec2')">
+                    <rect class="node-bg" x="150" y="1270" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="1270" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="170" y="1315">💻</text>
+                    <text class="node-text" x="220" y="1305" font-size="15">EC2 & Compute</text>
+                    <text class="node-desc" x="220" y="1330">Virtual machines</text>
+                    <text class="node-desc" x="220" y="1350" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- Down from EC2, then horizontal right -->
+                <path class="connection" d="M 290 1370 L 290 1430 L 1110 1430 L 1110 1450" />
+                <polygon class="arrow" points="1110,1455 1105,1445 1115,1445" />
+
+                <!-- Storage (Right) -->
+                <g class="node" onclick="showLinks('storage')">
+                    <rect class="node-bg" x="970" y="1450" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="1450" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="990" y="1495">💾</text>
+                    <text class="node-text" x="1040" y="1485" font-size="15">S3 & Storage</text>
+                    <text class="node-desc" x="1040" y="1510">Object storage</text>
+                    <text class="node-desc" x="1040" y="1530" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- Down from Storage, then horizontal left -->
+                <path class="connection" d="M 1110 1550 L 1110 1610 L 290 1610 L 290 1630" />
+                <polygon class="arrow" points="290,1635 285,1625 295,1625" />
+
+                <!-- VPC (Left) -->
+                <g class="node" onclick="showLinks('vpc')">
+                    <rect class="node-bg" x="150" y="1630" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="1630" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="170" y="1675">🔗</text>
+                    <text class="node-text" x="220" y="1665" font-size="15">VPC & Networking</text>
+                    <text class="node-desc" x="220" y="1690">Cloud networks</text>
+                    <text class="node-desc" x="220" y="1710" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- Down from VPC, then horizontal right -->
+                <path class="connection" d="M 290 1730 L 290 1790 L 1110 1790 L 1110 1810" />
+                <polygon class="arrow" points="1110,1815 1105,1805 1115,1805" />
+
+                <!-- IAM (Right) -->
+                <g class="node" onclick="showLinks('iam')">
+                    <rect class="node-bg" x="970" y="1810" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="1810" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="990" y="1855">🔐</text>
+                    <text class="node-text" x="1040" y="1845" font-size="15">IAM & Security</text>
+                    <text class="node-desc" x="1040" y="1870">Access control</text>
+                    <text class="node-desc" x="1040" y="1890" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- Down from IAM, then horizontal left -->
+                <path class="connection" d="M 1110 1910 L 1110 1970 L 290 1970 L 290 1990" />
+                <polygon class="arrow" points="290,1995 285,1985 295,1985" />
+
+                <!-- Databases (Left) -->
+                <g class="node" onclick="showLinks('databases')">
+                    <rect class="node-bg" x="150" y="1990" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="1990" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="170" y="2035">🗃️</text>
+                    <text class="node-text" x="220" y="2025" font-size="15">RDS & Databases</text>
+                    <text class="node-desc" x="220" y="2050">Managed DBs</text>
+                    <text class="node-desc" x="220" y="2070" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- PHASE 4: MANAGEMENT -->
+                <path class="connection" d="M 290 2090 L 290 2130 L 700 2130 L 700 2150" />
+                <polygon class="arrow" points="700,2155 695,2145 705,2145" />
+
+                <rect class="phase-bg" x="400" y="2160" width="600" height="50" />
+                <text class="phase-label" x="700" y="2192" text-anchor="middle">Phase 4: Infrastructure Management</text>
+
+                <!-- Horizontal to right, then down -->
+                <path class="connection" d="M 700 2210 L 1110 2210 L 1110 2280" />
+                <polygon class="arrow" points="1110,2285 1105,2275 1115,2275" />
+
+                <!-- CloudFormation (Right) -->
+                <g class="node" onclick="showLinks('iac')">
+                    <rect class="node-bg" x="970" y="2280" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="2280" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="990" y="2325">🏗️</text>
+                    <text class="node-text" x="1040" y="2315" font-size="15">CloudFormation</text>
+                    <text class="node-desc" x="1040" y="2340">Infrastructure as Code</text>
+                    <text class="node-desc" x="1040" y="2360" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- Down from IaC, then horizontal left -->
+                <path class="connection" d="M 1110 2380 L 1110 2440 L 290 2440 L 290 2460" />
+                <polygon class="arrow" points="290,2465 285,2455 295,2455" />
+
+                <!-- Monitoring (Left) -->
+                <g class="node" onclick="showLinks('monitoring')">
+                    <rect class="node-bg" x="150" y="2460" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="2460" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="170" y="2505">📊</text>
+                    <text class="node-text" x="220" y="2495" font-size="15">CloudWatch</text>
+                    <text class="node-desc" x="220" y="2520">Monitoring & logs</text>
+                    <text class="node-desc" x="220" y="2540" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- Down from Monitoring, then horizontal right -->
+                <path class="connection" d="M 290 2560 L 290 2620 L 1110 2620 L 1110 2640" />
+                <polygon class="arrow" points="1110,2645 1105,2635 1115,2635" />
+
+                <!-- Systems Manager (Right) -->
+                <g class="node" onclick="showLinks('ssm')">
+                    <rect class="node-bg" x="970" y="2640" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="2640" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="990" y="2685">⚙️</text>
+                    <text class="node-text" x="1040" y="2675" font-size="15">Systems Manager</text>
+                    <text class="node-desc" x="1040" y="2700">Fleet management</text>
+                    <text class="node-desc" x="1040" y="2720" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- PHASE 5: SECURITY & BACKUP -->
+                <path class="connection" d="M 1110 2740 L 1110 2780 L 700 2780 L 700 2800" />
+                <polygon class="arrow" points="700,2805 695,2795 705,2795" />
+
+                <rect class="phase-bg" x="400" y="2810" width="600" height="50" />
+                <text class="phase-label" x="700" y="2842" text-anchor="middle">Phase 5: Security & Backup</text>
+
+                <!-- Horizontal to left, then down -->
+                <path class="connection" d="M 700 2860 L 290 2860 L 290 2930" />
+                <polygon class="arrow" points="290,2935 285,2925 295,2925" />
+
+                <!-- Security (Left) -->
+                <g class="node" onclick="showLinks('security')">
+                    <rect class="node-bg" x="150" y="2930" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="2930" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="170" y="2975">🛡️</text>
+                    <text class="node-text" x="220" y="2965" font-size="15">AWS Security</text>
+                    <text class="node-desc" x="220" y="2990">Best practices</text>
+                    <text class="node-desc" x="220" y="3010" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- Down from Security, then horizontal right -->
+                <path class="connection" d="M 290 3030 L 290 3090 L 1110 3090 L 1110 3110" />
+                <polygon class="arrow" points="1110,3115 1105,3105 1115,3105" />
+
+                <!-- Backup (Right) -->
+                <g class="node" onclick="showLinks('backup')">
+                    <rect class="node-bg" x="970" y="3110" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="3110" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="990" y="3155">💽</text>
+                    <text class="node-text" x="1040" y="3145" font-size="15">Backup & DR</text>
+                    <text class="node-desc" x="1040" y="3170">Disaster recovery</text>
+                    <text class="node-desc" x="1040" y="3190" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- PHASE 6: AUTOMATION -->
+                <path class="connection" d="M 1110 3210 L 1110 3250 L 700 3250 L 700 3270" />
+                <polygon class="arrow" points="700,3275 695,3265 705,3265" />
+
+                <rect class="phase-bg" x="450" y="3280" width="500" height="50" />
+                <text class="phase-label" x="700" y="3312" text-anchor="middle">Phase 6: Automation & Scaling</text>
+
+                <!-- Horizontal to left, then down -->
+                <path class="connection" d="M 700 3330 L 290 3330 L 290 3400" />
+                <polygon class="arrow" points="290,3405 285,3395 295,3395" />
+
+                <!-- Auto Scaling (Left) -->
+                <g class="node" onclick="showLinks('scaling')">
+                    <rect class="node-bg" x="150" y="3400" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="3400" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="170" y="3445">📈</text>
+                    <text class="node-text" x="220" y="3435" font-size="15">Auto Scaling & ELB</text>
+                    <text class="node-desc" x="220" y="3460">Scaling resources</text>
+                    <text class="node-desc" x="220" y="3480" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- Down from Scaling, then horizontal right -->
+                <path class="connection" d="M 290 3500 L 290 3560 L 1110 3560 L 1110 3580" />
+                <polygon class="arrow" points="1110,3585 1105,3575 1115,3575" />
+
+                <!-- Lambda (Right) -->
+                <g class="node" onclick="showLinks('lambda')">
+                    <rect class="node-bg" x="970" y="3580" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="3580" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="990" y="3625">⚡</text>
+                    <text class="node-text" x="1040" y="3615" font-size="15">Lambda & Serverless</text>
+                    <text class="node-desc" x="1040" y="3640">Automation</text>
+                    <text class="node-desc" x="1040" y="3660" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- PHASE 7: COST OPTIMIZATION -->
+                <path class="connection" d="M 1110 3680 L 1110 3720 L 700 3720 L 700 3740" />
+                <polygon class="arrow" points="700,3745 695,3735 705,3735" />
+
+                <rect class="phase-bg" x="450" y="3750" width="500" height="50" />
+                <text class="phase-label" x="700" y="3782" text-anchor="middle">Phase 7: Cost & Performance</text>
+
+                <path class="connection" d="M 700 3800 L 700 3860" />
+                <polygon class="arrow" points="700,3865 695,3855 705,3855" />
+
+                <!-- Cost Management (Center) -->
+                <g class="node" onclick="showLinks('cost')">
+                    <rect class="node-bg" x="560" y="3860" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="560" y="3860" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="580" y="3905">💰</text>
+                    <text class="node-text" x="630" y="3895" font-size="15">Cost Optimization</text>
+                    <text class="node-desc" x="630" y="3920">Budgets & savings</text>
+                    <text class="node-desc" x="630" y="3940" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- PHASE 8: CERTIFICATIONS -->
+                <path class="connection" d="M 700 3960 L 700 4030" />
+                <polygon class="arrow" points="700,4035 695,4025 705,4025" />
+
+                <rect class="phase-bg" x="400" y="4040" width="600" height="50" />
+                <text class="phase-label" x="700" y="4072" text-anchor="middle">Phase 8: AWS Certifications</text>
+
+                <!-- Horizontal to left, then down -->
+                <path class="connection" d="M 700 4090 L 290 4090 L 290 4160" />
+                <polygon class="arrow" points="290,4165 285,4155 295,4155" />
+
+                <!-- SysOps (Left) -->
+                <g class="node" onclick="showLinks('sysops')">
+                    <rect class="node-bg" x="150" y="4160" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="4160" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="170" y="4205">🎓</text>
+                    <text class="node-text" x="220" y="4195" font-size="14">SysOps Administrator</text>
+                    <text class="node-desc" x="220" y="4220">SOA-C03</text>
+                    <text class="node-desc" x="220" y="4240" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- Down from SysOps, then horizontal right -->
+                <path class="connection" d="M 290 4260 L 290 4320 L 1110 4320 L 1110 4340" />
+                <polygon class="arrow" points="1110,4345 1105,4335 1115,4335" />
+
+                <!-- Solutions Architect (Right) -->
+                <g class="node" onclick="showLinks('saa')">
+                    <rect class="node-bg" x="970" y="4340" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="4340" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="990" y="4385">🏗️</text>
+                    <text class="node-text" x="1040" y="4375" font-size="14">Solutions Architect</text>
+                    <text class="node-desc" x="1040" y="4400">SAA-C03</text>
+                    <text class="node-desc" x="1040" y="4420" fill="#ff9900">Explore →</text>
+                </g>
+
+                <!-- PHASE 9: PRACTICE -->
+                <path class="connection" d="M 1110 4440 L 1110 4480 L 700 4480 L 700 4500" />
+                <polygon class="arrow" points="700,4505 695,4495 705,4495" />
+
+                <rect class="phase-bg" x="450" y="4510" width="500" height="50" />
+                <text class="phase-label" x="700" y="4542" text-anchor="middle">Phase 9: Hands-On Practice</text>
+
+                <path class="connection" d="M 700 4560 L 700 4620" />
+                <polygon class="arrow" points="700,4625 695,4615 705,4615" />
+
+                <!-- Labs (Center) -->
+                <g class="node" onclick="showLinks('labs')">
+                    <rect class="node-bg" x="560" y="4620" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="560" y="4620" width="280" height="100" rx="12" fill="none" stroke="#ff9900" stroke-width="2" />
+                    <text class="node-icon" x="580" y="4665">🧪</text>
+                    <text class="node-text" x="630" y="4655" font-size="15">Labs & Practice</text>
+                    <text class="node-desc" x="630" y="4680">Real-world scenarios</text>
+                    <text class="node-desc" x="630" y="4700" fill="#ff9900">Explore →</text>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <div id="linkOverlay" class="link-overlay">
+        <button class="close-overlay" onclick="closeOverlay()">×</button>
+        <div class="overlay-title" id="overlayTitle"></div>
+        <div class="overlay-links" id="overlayLinks"></div>
+    </div>
+
+    <script>
+        const resources = {
+            linux: {
+                title: "🐧 Linux & Shell Scripting",
+                links: [
+                    { text: "Linux for Beginners with Hands-On Labs", url: "https://portal.tutorialsdojo.com/courses/linux-for-beginners-with-hands-on-labs/", class: "link-free", provider: "TD" },
+                    { text: "Bash Scripting for Beginners", url: "https://portal.tutorialsdojo.com/courses/bash-scripting-for-beginners-with-hands-on-labs/", class: "link-free", provider: "TD" },
+                    { text: "Learn Linux - TechKubo", url: "https://techkubo.com/tutorials/linux/", class: "link-free", provider: "TK" },
+                    { text: "PlayCloud Linux Lab", url: "https://portal.tutorialsdojo.com/courses/playcloud-sandbox-aws/lessons/playclouds-linux-lab", class: "link-lab", provider: "TD" }
+                ]
+            },
+            sql: {
+                title: "🗄️ SQL & Database Management",
+                links: [
+                    { text: "SQL for Beginners with Hands-On Labs", url: "https://portal.tutorialsdojo.com/courses/sql-for-beginners-with-hands-on-labs/", class: "link-free", provider: "TD" },
+                    { text: "Learn SQL - TechKubo", url: "https://techkubo.com/tutorials/sql/", class: "link-free", provider: "TK" },
+                    { text: "PostgreSQL Fundamentals", url: "https://portal.tutorialsdojo.com/courses/postgresql-fundamentals/", class: "link-free", provider: "TD" },
+                    { text: "Interactive SQL Lab", url: "https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/", class: "link-lab", provider: "TD" }
+                ]
+            },
+            python: {
+                title: "🐍 Python Scripting",
+                links: [
+                    { text: "Python for Beginners with Hands-On Labs", url: "https://portal.tutorialsdojo.com/courses/python-for-beginners-with-hands-on-labs/", class: "link-free", provider: "TD" },
+                    { text: "Learn Python - TechKubo", url: "https://techkubo.com/tutorials/python/", class: "link-free", provider: "TK" },
+                    { text: "Python IDE Lab", url: "https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/", class: "link-lab", provider: "TD" }
+                ]
+            },
+            networking: {
+                title: "🌐 Networking Fundamentals",
+                links: [
+                    { text: "AWS Networking Basics", url: "https://portal.tutorialsdojo.com/courses/aws-networking-basics/", class: "link-free", provider: "TD" },
+                    { text: "AWS Networking Services Overview", url: "https://portal.tutorialsdojo.com/courses/aws-networking-services-overview/", class: "link-free", provider: "TD" }
+                ]
+            },
+            clf: {
+                title: "☁️ AWS Cloud Practitioner (CLF-C02)",
+                links: [
+                    { text: "Video Course - $9.99", url: "https://portal.tutorialsdojo.com/courses/aws-certified-cloud-practitioner-clf-c02-video-course/", class: "link-video", provider: "TD" },
+                    { text: "Practice Exams - $14.99", url: "https://portal.tutorialsdojo.com/product/aws-certified-cloud-practitioner-practice-exams/", class: "link-premium", provider: "TD" },
+                    { text: "Study Guide eBook - $4.99", url: "https://portal.tutorialsdojo.com/product/study-guide-ebook-aws-certified-cloud-practitioner-clf-c02/", class: "link-premium", provider: "TD" },
+                    { text: "AWS Cloud Practitioner Essentials - FREE", url: "https://portal.tutorialsdojo.com/courses/aws-cloud-practitioner-essentials-clf-c02/", class: "link-free", provider: "TD" }
+                ]
+            },
+            ec2: {
+                title: "💻 EC2 & Compute Services",
+                links: [
+                    { text: "Amazon EC2 Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-ec2-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "Amazon EC2 Basics", url: "https://portal.tutorialsdojo.com/courses/amazon-ec2-basics/", class: "link-free", provider: "TD" },
+                    { text: "AWS Compute Services Overview", url: "https://portal.tutorialsdojo.com/courses/aws-compute-services-overview/", class: "link-free", provider: "TD" }
+                ]
+            },
+            storage: {
+                title: "💾 S3 & Storage Services",
+                links: [
+                    { text: "Amazon S3 Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-s3-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "Amazon EFS Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-elastic-file-service-amazon-efs-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "AWS Storage Services Overview", url: "https://portal.tutorialsdojo.com/courses/aws-storage-services-overview/", class: "link-free", provider: "TD" }
+                ]
+            },
+            vpc: {
+                title: "🔗 VPC & Networking",
+                links: [
+                    { text: "AWS Networking Basics", url: "https://portal.tutorialsdojo.com/courses/aws-networking-basics/", class: "link-free", provider: "TD" },
+                    { text: "Amazon Route 53 Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-route-53-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "AWS Networking Services Overview", url: "https://portal.tutorialsdojo.com/courses/aws-networking-services-overview/", class: "link-free", provider: "TD" }
+                ]
+            },
+            iam: {
+                title: "🔐 IAM & Security",
+                links: [
+                    { text: "AWS Security Fundamentals", url: "https://portal.tutorialsdojo.com/courses/aws-security-fundamentals/", class: "link-free", provider: "TD" },
+                    { text: "AWS IAM Identity Center Getting Started", url: "https://portal.tutorialsdojo.com/courses/aws-identity-and-access-management-identity-center-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "AWS Security Services Overview", url: "https://portal.tutorialsdojo.com/courses/aws-security-identity-and-compliance-services-overview/", class: "link-free", provider: "TD" }
+                ]
+            },
+            databases: {
+                title: "🗃️ RDS & Database Services",
+                links: [
+                    { text: "Amazon RDS for MySQL Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-rds-for-mysql-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "Amazon DynamoDB Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-dynamodb-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "AWS Database Services Overview", url: "https://portal.tutorialsdojo.com/courses/aws-database-services-overview/", class: "link-free", provider: "TD" }
+                ]
+            },
+            iac: {
+                title: "🏗️ CloudFormation & IaC",
+                links: [
+                    { text: "Getting Started with AWS CloudFormation", url: "https://portal.tutorialsdojo.com/courses/getting-started-with-aws-cloudformation/", class: "link-free", provider: "TD" },
+                    { text: "AWS CDK Getting Started", url: "https://portal.tutorialsdojo.com/courses/aws-cloud-development-kit-cdk-getting-started/", class: "link-free", provider: "TD" }
+                ]
+            },
+            monitoring: {
+                title: "📊 CloudWatch Monitoring",
+                links: [
+                    { text: "Amazon CloudWatch Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-cloudwatch-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "AWS Monitoring Services Overview", url: "https://portal.tutorialsdojo.com/courses/aws-monitoring-services-overview/", class: "link-free", provider: "TD" },
+                    { text: "AWS X-Ray Getting Started", url: "https://portal.tutorialsdojo.com/courses/aws-x-ray-getting-started/", class: "link-free", provider: "TD" }
+                ]
+            },
+            ssm: {
+                title: "⚙️ AWS Systems Manager",
+                links: [
+                    { text: "Getting Started with AWS Systems Manager", url: "https://portal.tutorialsdojo.com/courses/getting-started-with-aws-systems-manager/", class: "link-free", provider: "TD" },
+                    { text: "AWS Management Services", url: "https://portal.tutorialsdojo.com/courses/aws-management-and-governance-services/", class: "link-free", provider: "TD" }
+                ]
+            },
+            security: {
+                title: "🛡️ AWS Security Best Practices",
+                links: [
+                    { text: "AWS Security Fundamentals", url: "https://portal.tutorialsdojo.com/courses/aws-security-fundamentals/", class: "link-free", provider: "TD" },
+                    { text: "AWS Security - Encryption Fundamentals", url: "https://portal.tutorialsdojo.com/courses/aws-security-encryption-fundamentals/", class: "link-free", provider: "TD" },
+                    { text: "AWS Secrets Manager Getting Started", url: "https://portal.tutorialsdojo.com/courses/aws-secrets-manager-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "AWS WAF Getting Started", url: "https://portal.tutorialsdojo.com/courses/aws-waf-getting-started/", class: "link-free", provider: "TD" }
+                ]
+            },
+            backup: {
+                title: "💽 Backup & Disaster Recovery",
+                links: [
+                    { text: "AWS Backup Getting Started", url: "https://portal.tutorialsdojo.com/courses/aws-backup-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "AWS Elastic Disaster Recovery Getting Started", url: "https://portal.tutorialsdojo.com/courses/aws-elastic-disaster-recovery-getting-started/", class: "link-free", provider: "TD" }
+                ]
+            },
+            scaling: {
+                title: "📈 Auto Scaling & Load Balancing",
+                links: [
+                    { text: "Amazon EC2 Auto Scaling Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-ec2-auto-scaling-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "Elastic Load Balancing Getting Started", url: "https://portal.tutorialsdojo.com/courses/elastic-load-balancing-elb-getting-started/", class: "link-free", provider: "TD" }
+                ]
+            },
+            lambda: {
+                title: "⚡ AWS Lambda & Serverless",
+                links: [
+                    { text: "AWS Lambda Foundations", url: "https://portal.tutorialsdojo.com/courses/aws-lambda-foundations/", class: "link-free", provider: "TD" },
+                    { text: "AWS Lambda Getting Started", url: "https://portal.tutorialsdojo.com/courses/aws-lambda-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "Introduction to Serverless Development", url: "https://portal.tutorialsdojo.com/courses/introduction-to-serverless-development/", class: "link-free", provider: "TD" }
+                ]
+            },
+            cost: {
+                title: "💰 Cost Optimization",
+                links: [
+                    { text: "AWS Budgets Getting Started", url: "https://portal.tutorialsdojo.com/courses/aws-budgets-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "AWS Cost Explorer Getting Started", url: "https://portal.tutorialsdojo.com/courses/aws-cost-explorer-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "AWS Savings Plans Getting Started", url: "https://portal.tutorialsdojo.com/courses/aws-savings-plans-getting-started/", class: "link-free", provider: "TD" }
+                ]
+            },
+            sysops: {
+                title: "🎓 SysOps Administrator (SOA-C03)",
+                links: [
+                    { text: "Video Course - $12.99", url: "https://portal.tutorialsdojo.com/courses/aws-certified-sysops-administrator-associate/", class: "link-video", provider: "TD" },
+                    { text: "Practice Exams - $14.99", url: "https://portal.tutorialsdojo.com/product/aws-certified-cloudops-engineer-associate-practice-exams/", class: "link-premium", provider: "TD" },
+                    { text: "Study Guide eBook - $6.99", url: "https://portal.tutorialsdojo.com/product/study-guide-ebook-aws-certified-cloudops-engineer-associate-soa-c03/", class: "link-premium", provider: "TD" }
+                ]
+            },
+            saa: {
+                title: "🏗️ Solutions Architect Associate (SAA-C03)",
+                links: [
+                    { text: "Video Course - $12.99", url: "https://portal.tutorialsdojo.com/courses/aws-certified-solutions-architect-associate/", class: "link-video", provider: "TD" },
+                    { text: "Practice Exams - $14.99", url: "https://portal.tutorialsdojo.com/product/aws-certified-solutions-architect-associate-practice-exams/", class: "link-premium", provider: "TD" },
+                    { text: "Study Guide eBook - $6.99", url: "https://portal.tutorialsdojo.com/product/study-guide-ebook-aws-certified-solutions-architect-associate-saa-c03/", class: "link-premium", provider: "TD" }
+                ]
+            },
+            labs: {
+                title: "🧪 Hands-On Labs & Practice",
+                links: [
+                    { text: "PlayCloud Sandbox (AWS) - From $17.99/mo", url: "https://portal.tutorialsdojo.com/courses/playcloud-sandbox-aws/", class: "link-lab", provider: "TD" },
+                    { text: "AWS Hands-On Labs Library", url: "https://portal.tutorialsdojo.com/lab-library", class: "link-free", provider: "TD" },
+                    { text: "All-In Cloud Access - From $24.99/mo", url: "https://portal.tutorialsdojo.com/product/all-in-cloud-access-courses-playcloud-sandbox-aws/", class: "link-lab", provider: "TD" },
+                    { text: "CodeQuest AI Labs - From $19.99/mo", url: "https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/", class: "link-lab", provider: "TD" },
+                    { text: "AWS CLI Simulator", url: "https://portal.tutorialsdojo.com/courses/aws-certified-cloud-practitioner-clf-c02-video-course/lessons/hands-on-labs-aws-cli-simulator", class: "link-free", provider: "TD" }
+                ]
+            }
+        };
+
+        function showLinks(nodeId) {
+            const overlay = document.getElementById('linkOverlay');
+            const title = document.getElementById('overlayTitle');
+            const linksContainer = document.getElementById('overlayLinks');
+            
+            const resource = resources[nodeId];
+            if (!resource) return;
+            
+            title.textContent = resource.title;
+            
+            linksContainer.innerHTML = '';
+            resource.links.forEach(link => {
+                const a = document.createElement('a');
+                a.href = link.url;
+                a.target = '_blank';
+                a.className = `overlay-link ${link.class}`;
+                
+                const text = document.createElement('span');
+                text.textContent = link.text;
+                a.appendChild(text);
+                
+                if (link.provider) {
+                    const badge = document.createElement('span');
+                    badge.className = `provider-badge badge-${link.provider.toLowerCase()}`;
+                    badge.textContent = link.provider === 'TD' ? 'Tutorials Dojo' : 'TechKubo';
+                    a.appendChild(badge);
+                }
+                
+                linksContainer.appendChild(a);
+            });
+            
+            overlay.classList.add('active');
+        }
+
+        function closeOverlay() {
+            document.getElementById('linkOverlay').classList.remove('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            const overlay = document.getElementById('linkOverlay');
+            if (event.target === overlay) {
+                closeOverlay();
+            }
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeOverlay();
+            }
+        });
+    </script>
+</body>
+</html>
+

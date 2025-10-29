@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Foundations Learning Path - Tutorials Dojo & TechKubo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.6));
+            }
+            50% { 
+                filter: drop-shadow(0 0 15px rgba(139, 92, 246, 1));
+            }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes particles {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #8b5cf6;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+        }
+
+        .particle:nth-child(1) { left: 10%; animation: particles 15s linear infinite; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation: particles 18s linear infinite; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 30%; animation: particles 12s linear infinite; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 40%; animation: particles 20s linear infinite; animation-delay: 1s; }
+        .particle:nth-child(5) { left: 50%; animation: particles 16s linear infinite; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 60%; animation: particles 14s linear infinite; animation-delay: 5s; }
+        .particle:nth-child(7) { left: 70%; animation: particles 19s linear infinite; animation-delay: 2s; }
+        .particle:nth-child(8) { left: 80%; animation: particles 17s linear infinite; animation-delay: 4s; }
+        .particle:nth-child(9) { left: 90%; animation: particles 13s linear infinite; animation-delay: 1s; }
+        .particle:nth-child(10) { left: 15%; animation: particles 21s linear infinite; animation-delay: 6s; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #e0e7ff;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .nav-header {
+            background: rgba(15, 12, 41, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: #e0e7ff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            display: block;
+        }
+
+        .nav-link:hover {
+            color: #8b5cf6;
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(30, 27, 75, 0.95);
+            backdrop-filter: blur(10px);
+            min-width: 280px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            margin-top: 0.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            padding: 0.75rem 1.5rem;
+            display: block;
+            color: #e0e7ff;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(139, 92, 246, 0.2);
+            padding-left: 2rem;
+            color: #8b5cf6;
+        }
+
+        .main-content {
+            padding: 40px 20px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: 
+                linear-gradient(rgba(139, 92, 246, 0.05) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.05) 2px, transparent 2px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #3b82f6 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+            margin-bottom: 15px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            color: #a5b4fc;
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .flowchart-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .node {
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .node:hover .node-bg {
+            fill: url(#nodeGradientHover);
+        }
+
+        .node:hover .node-border {
+            stroke: #8b5cf6;
+            stroke-width: 3;
+        }
+
+        .node:hover {
+            transform: translateY(-5px);
+        }
+
+        .node-bg {
+            transition: all 0.4s ease;
+        }
+
+        .node-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            fill: #e0e7ff;
+            pointer-events: none;
+        }
+
+        .node-desc {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            fill: #a5b4fc;
+            pointer-events: none;
+        }
+
+        .node-icon {
+            font-size: 28px;
+            pointer-events: none;
+        }
+
+        .connection {
+            stroke: #8b5cf6;
+            stroke-width: 3;
+            fill: none;
+            stroke-linecap: round;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.6));
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        .arrow {
+            fill: #8b5cf6;
+            filter: drop-shadow(0 0 5px rgba(139, 92, 246, 0.8));
+        }
+
+        .phase-label {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            fill: #8b5cf6;
+        }
+
+        .phase-bg {
+            fill: rgba(139, 92, 246, 0.1);
+            stroke: #8b5cf6;
+            stroke-width: 2;
+            rx: 12;
+        }
+
+        .link-overlay {
+            position: fixed;
+            background: linear-gradient(135deg, rgba(30, 27, 75, 0.95) 0%, rgba(42, 38, 95, 0.95) 100%);
+            border: 2px solid #8b5cf6;
+            border-radius: 16px;
+            padding: 30px;
+            display: none;
+            z-index: 1000;
+            min-width: 380px;
+            max-width: 520px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(139, 92, 246, 0.3);
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            backdrop-filter: blur(10px);
+        }
+
+        .link-overlay.active {
+            display: block;
+            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -45%) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .overlay-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #e0e7ff;
+            border-bottom: 2px solid rgba(139, 92, 246, 0.3);
+            padding-bottom: 12px;
+        }
+
+        .overlay-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .overlay-link {
+            padding: 14px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: left;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95em;
+            border: 1px solid transparent;
+        }
+
+        .overlay-link::before {
+            content: '→';
+            font-size: 1.2em;
+            transition: transform 0.3s;
+        }
+
+        .overlay-link:hover::before {
+            transform: translateX(5px);
+        }
+
+        .link-free {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(5, 150, 105, 0.15) 100%);
+            color: #10b981;
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .link-free:hover {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(5, 150, 105, 0.25) 100%);
+            border-color: #10b981;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+            transform: translateX(5px);
+        }
+
+        .link-lab {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(37, 99, 235, 0.15) 100%);
+            color: #3b82f6;
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .link-lab:hover {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.25) 0%, rgba(37, 99, 235, 0.25) 100%);
+            border-color: #3b82f6;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+            transform: translateX(5px);
+        }
+
+        .close-overlay {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-overlay:hover {
+            background: rgba(239, 68, 68, 0.4);
+            border-color: #ef4444;
+            transform: rotate(90deg);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+        }
+
+        .provider-badge {
+            font-size: 0.75em;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .badge-td {
+            background: rgba(139, 92, 246, 0.2);
+            color: #a78bfa;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+        }
+
+        .badge-tk {
+            background: rgba(236, 72, 153, 0.2);
+            color: #f9a8d4;
+            border: 1px solid rgba(236, 72, 153, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            svg {
+                overflow-x: auto;
+            }
+
+            .link-overlay {
+                min-width: 90%;
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <nav class="nav-header">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Tutorials Dojo</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="https://tutorialsdojo.com/about-us/" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="https://tutorialsdojo.com/blog/" class="nav-link">Blog</a></li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Playgrounds ▾</a>
+                    <div class="dropdown-content">
+                        <a href="https://portal.tutorialsdojo.com/courses/sql-for-beginners-with-hands-on-labs/">SQL for Beginners</a>
+                        <a href="https://portal.tutorialsdojo.com/courses/linux-for-beginners-with-hands-on-labs/">Linux for Beginners</a>
+                        <a href="https://portal.tutorialsdojo.com/courses/python-for-beginners-with-hands-on-labs/">Python for Beginners</a>
+                        <a href="https://portal.tutorialsdojo.com/lab-library">Lab Library</a>
+                        <a href="https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/">CodeQuest AI Labs</a>
+                    </div>
+                </li>
+                <li class="nav-item"><a href="https://tutorialsdojo.com/links-to-all-aws-cheat-sheets/" class="nav-link">Cheat Sheets</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>IT Foundations Learning Path</h1>
+            <p>Build essential IT skills with hands-on resources from Tutorials Dojo and TechKubo</p>
+        </div>
+
+        <div class="flowchart-container">
+            <svg viewBox="0 0 1200 2800" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="nodeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#1e1b4b;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#312e81;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="nodeGradientHover" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#4c1d95;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#6b21a8;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+
+                <!-- PHASE 1: OPERATING SYSTEMS -->
+                <rect class="phase-bg" x="350" y="20" width="500" height="50" />
+                <text class="phase-label" x="600" y="52" text-anchor="middle">Phase 1: Operating Systems</text>
+
+                <path class="connection" d="M 600 70 L 600 120" />
+                <polygon class="arrow" points="600,125 595,115 605,115" />
+
+                <!-- Linux -->
+                <g class="node" onclick="showLinks('linux')">
+                    <rect class="node-bg" x="460" y="120" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="460" y="120" width="280" height="100" rx="12" fill="none" stroke="#6366f1" stroke-width="2" />
+                    <text class="node-icon" x="480" y="165">🐧</text>
+                    <text class="node-text" x="530" y="155" font-size="16">Linux Fundamentals</text>
+                    <text class="node-desc" x="530" y="180">Command line essentials</text>
+                    <text class="node-desc" x="530" y="200" fill="#8b5cf6">Click to explore →</text>
+                </g>
+
+                <path class="connection" d="M 600 220 L 600 280" />
+                <polygon class="arrow" points="600,285 595,275 605,275" />
+
+                <!-- Bash -->
+                <g class="node" onclick="showLinks('bash')">
+                    <rect class="node-bg" x="460" y="290" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="460" y="290" width="280" height="100" rx="12" fill="none" stroke="#6366f1" stroke-width="2" />
+                    <text class="node-icon" x="480" y="335">📝</text>
+                    <text class="node-text" x="530" y="325" font-size="16">Bash Scripting</text>
+                    <text class="node-desc" x="530" y="350">Shell automation</text>
+                    <text class="node-desc" x="530" y="370" fill="#8b5cf6">Click to explore →</text>
+                </g>
+
+                <path class="connection" d="M 600 390 L 600 450" />
+                <polygon class="arrow" points="600,455 595,445 605,445" />
+
+                <!-- PHASE 2: PROGRAMMING -->
+                <rect class="phase-bg" x="350" y="460" width="500" height="50" />
+                <text class="phase-label" x="600" y="492" text-anchor="middle">Phase 2: Programming Basics</text>
+
+                <path class="connection" d="M 600 510 L 600 550" />
+                <polygon class="arrow" points="600,555 595,545 605,545" />
+
+                <!-- Python -->
+                <g class="node" onclick="showLinks('python')">
+                    <rect class="node-bg" x="460" y="560" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="460" y="560" width="280" height="100" rx="12" fill="none" stroke="#6366f1" stroke-width="2" />
+                    <text class="node-icon" x="480" y="605">🐍</text>
+                    <text class="node-text" x="530" y="595" font-size="16">Python Programming</text>
+                    <text class="node-desc" x="530" y="620">Your first language</text>
+                    <text class="node-desc" x="530" y="640" fill="#8b5cf6">Click to explore →</text>
+                </g>
+
+                <path class="connection" d="M 600 660 L 600 720" />
+                <polygon class="arrow" points="600,725 595,715 605,715" />
+
+                <!-- Git -->
+                <g class="node" onclick="showLinks('git')">
+                    <rect class="node-bg" x="460" y="730" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="460" y="730" width="280" height="100" rx="12" fill="none" stroke="#6366f1" stroke-width="2" />
+                    <text class="node-icon" x="480" y="775">🔀</text>
+                    <text class="node-text" x="530" y="765" font-size="16">Git Version Control</text>
+                    <text class="node-desc" x="530" y="790">Code management</text>
+                    <text class="node-desc" x="530" y="810" fill="#8b5cf6">Click to explore →</text>
+                </g>
+
+                <path class="connection" d="M 600 830 L 600 890" />
+                <polygon class="arrow" points="600,895 595,885 605,885" />
+
+                <!-- PHASE 3: DATABASES -->
+                <rect class="phase-bg" x="350" y="900" width="500" height="50" />
+                <text class="phase-label" x="600" y="932" text-anchor="middle">Phase 3: Database Skills</text>
+
+                <path class="connection" d="M 600 950 L 600 990" />
+                <polygon class="arrow" points="600,995 595,985 605,985" />
+
+                <!-- SQL -->
+                <g class="node" onclick="showLinks('sql')">
+                    <rect class="node-bg" x="460" y="1000" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="460" y="1000" width="280" height="100" rx="12" fill="none" stroke="#6366f1" stroke-width="2" />
+                    <text class="node-icon" x="480" y="1045">🗄️</text>
+                    <text class="node-text" x="530" y="1035" font-size="16">SQL Databases</text>
+                    <text class="node-desc" x="530" y="1060">Relational data management</text>
+                    <text class="node-desc" x="530" y="1080" fill="#8b5cf6">Click to explore →</text>
+                </g>
+
+                <path class="connection" d="M 600 1100 L 600 1160" />
+                <polygon class="arrow" points="600,1165 595,1155 605,1155" />
+
+                <!-- PostgreSQL -->
+                <g class="node" onclick="showLinks('postgres')">
+                    <rect class="node-bg" x="460" y="1170" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="460" y="1170" width="280" height="100" rx="12" fill="none" stroke="#6366f1" stroke-width="2" />
+                    <text class="node-icon" x="480" y="1215">🐘</text>
+                    <text class="node-text" x="530" y="1205" font-size="16">PostgreSQL</text>
+                    <text class="node-desc" x="530" y="1230">Advanced SQL database</text>
+                    <text class="node-desc" x="530" y="1250" fill="#8b5cf6">Click to explore →</text>
+                </g>
+
+                <path class="connection" d="M 600 1270 L 600 1330" />
+                <polygon class="arrow" points="600,1335 595,1325 605,1325" />
+
+                <!-- PHASE 4: WEB DEVELOPMENT -->
+                <rect class="phase-bg" x="350" y="1340" width="500" height="50" />
+                <text class="phase-label" x="600" y="1372" text-anchor="middle">Phase 4: Web Development</text>
+
+                <path class="connection" d="M 600 1390 L 600 1430" />
+                <polygon class="arrow" points="600,1435 595,1425 605,1425" />
+
+                <!-- HTML & CSS -->
+                <g class="node" onclick="showLinks('htmlcss')">
+                    <rect class="node-bg" x="460" y="1440" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="460" y="1440" width="280" height="100" rx="12" fill="none" stroke="#6366f1" stroke-width="2" />
+                    <text class="node-icon" x="480" y="1485">🎨</text>
+                    <text class="node-text" x="530" y="1475" font-size="16">HTML & CSS</text>
+                    <text class="node-desc" x="530" y="1500">Page structure & styling</text>
+                    <text class="node-desc" x="530" y="1520" fill="#8b5cf6">Click to explore →</text>
+                </g>
+
+                <path class="connection" d="M 600 1540 L 600 1600" />
+                <polygon class="arrow" points="600,1605 595,1595 605,1595" />
+
+                <!-- JavaScript -->
+                <g class="node" onclick="showLinks('javascript')">
+                    <rect class="node-bg" x="460" y="1610" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="460" y="1610" width="280" height="100" rx="12" fill="none" stroke="#6366f1" stroke-width="2" />
+                    <text class="node-icon" x="480" y="1655">⚡</text>
+                    <text class="node-text" x="530" y="1645" font-size="16">JavaScript</text>
+                    <text class="node-desc" x="530" y="1670">Interactive web programming</text>
+                    <text class="node-desc" x="530" y="1690" fill="#8b5cf6">Click to explore →</text>
+                </g>
+
+                <path class="connection" d="M 600 1710 L 600 1770" />
+                <polygon class="arrow" points="600,1775 595,1765 605,1765" />
+
+                <!-- React -->
+                <g class="node" onclick="showLinks('react')">
+                    <rect class="node-bg" x="460" y="1780" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="460" y="1780" width="280" height="100" rx="12" fill="none" stroke="#6366f1" stroke-width="2" />
+                    <text class="node-icon" x="480" y="1825">⚛️</text>
+                    <text class="node-text" x="530" y="1815" font-size="16">React</text>
+                    <text class="node-desc" x="530" y="1840">Modern UI framework</text>
+                    <text class="node-desc" x="530" y="1860" fill="#8b5cf6">Click to explore →</text>
+                </g>
+
+                <path class="connection" d="M 600 1880 L 600 1940" />
+                <polygon class="arrow" points="600,1945 595,1935 605,1935" />
+
+                <!-- PHASE 5: BACKEND -->
+                <rect class="phase-bg" x="300" y="1950" width="600" height="50" />
+                <text class="phase-label" x="600" y="1982" text-anchor="middle">Phase 5: Backend Development</text>
+
+                <path class="connection" d="M 600 2000 L 600 2030" />
+                <path class="connection" d="M 600 2030 L 250 2030 L 250 2070" />
+                <path class="connection" d="M 600 2030 L 950 2030 L 950 2070" />
+                <polygon class="arrow" points="250,2075 245,2065 255,2065" />
+                <polygon class="arrow" points="950,2075 945,2065 955,2065" />
+
+                <!-- PHP -->
+                <g class="node" onclick="showLinks('php')">
+                    <rect class="node-bg" x="110" y="2080" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="110" y="2080" width="280" height="100" rx="12" fill="none" stroke="#6366f1" stroke-width="2" />
+                    <text class="node-icon" x="130" y="2125">🌐</text>
+                    <text class="node-text" x="180" y="2115" font-size="16">PHP</text>
+                    <text class="node-desc" x="180" y="2140">Server-side web</text>
+                    <text class="node-desc" x="180" y="2160" fill="#8b5cf6">Explore →</text>
+                </g>
+
+                <!-- Java -->
+                <g class="node" onclick="showLinks('java')">
+                    <rect class="node-bg" x="810" y="2080" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="810" y="2080" width="280" height="100" rx="12" fill="none" stroke="#6366f1" stroke-width="2" />
+                    <text class="node-icon" x="830" y="2125">☕</text>
+                    <text class="node-text" x="880" y="2115" font-size="16">Java</text>
+                    <text class="node-desc" x="880" y="2140">Enterprise apps</text>
+                    <text class="node-desc" x="880" y="2160" fill="#8b5cf6">Explore →</text>
+                </g>
+
+                <!-- Additional languages -->
+                <path class="connection" d="M 250 2180 L 250 2220 L 390 2220" />
+                <path class="connection" d="M 950 2180 L 950 2220 L 810 2220" />
+                <polygon class="arrow" points="395,2220 385,2215 385,2225" />
+                <polygon class="arrow" points="805,2220 815,2215 815,2225" />
+
+                <!-- Go -->
+                <g class="node" onclick="showLinks('go')">
+                    <rect class="node-bg" x="400" y="2200" width="180" height="80" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="400" y="2200" width="180" height="80" rx="12" fill="none" stroke="#6366f1" stroke-width="2" />
+                    <text class="node-icon" x="415" y="2240">🚀</text>
+                    <text class="node-text" x="450" y="2235" font-size="14">Go</text>
+                    <text class="node-desc" x="450" y="2258" font-size="11">Concurrent systems</text>
+                </g>
+
+                <!-- C++ -->
+                <g class="node" onclick="showLinks('cpp')">
+                    <rect class="node-bg" x="620" y="2200" width="180" height="80" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="620" y="2200" width="180" height="80" rx="12" fill="none" stroke="#6366f1" stroke-width="2" />
+                    <text class="node-icon" x="635" y="2240">⚙️</text>
+                    <text class="node-text" x="670" y="2235" font-size="14">C++</text>
+                    <text class="node-desc" x="670" y="2258" font-size="11">System programming</text>
+                </g>
+
+                <path class="connection" d="M 490 2280 L 490 2330 L 600 2330 L 600 2390" />
+                <path class="connection" d="M 710 2280 L 710 2330 L 600 2330" />
+                <polygon class="arrow" points="600,2395 595,2385 605,2385" />
+
+                <!-- PHASE 6: PRACTICE -->
+                <rect class="phase-bg" x="350" y="2400" width="500" height="50" />
+                <text class="phase-label" x="600" y="2432" text-anchor="middle">Phase 6: Hands-On Practice</text>
+
+                <path class="connection" d="M 600 2450 L 600 2490" />
+                <polygon class="arrow" points="600,2495 595,2485 605,2485" />
+
+                <!-- Labs -->
+                <g class="node" onclick="showLinks('labs')">
+                    <rect class="node-bg" x="460" y="2500" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="460" y="2500" width="280" height="100" rx="12" fill="none" stroke="#6366f1" stroke-width="2" />
+                    <text class="node-icon" x="480" y="2545">🧪</text>
+                    <text class="node-text" x="530" y="2535" font-size="16">Interactive Labs</text>
+                    <text class="node-desc" x="530" y="2560">Build real projects</text>
+                    <text class="node-desc" x="530" y="2580" fill="#8b5cf6">Click to explore →</text>
+                </g>
+            </svg>
+        </div>
+
+        <div id="linkOverlay" class="link-overlay">
+            <button class="close-overlay" onclick="closeOverlay()">×</button>
+            <div class="overlay-title" id="overlayTitle"></div>
+            <div class="overlay-links" id="overlayLinks"></div>
+        </div>
+
+        <script>
+            const resources = {
+                linux: {
+                    title: "🐧 Linux Fundamentals",
+                    links: [
+                        { text: "Linux for Beginners with Hands-On Labs", url: "https://portal.tutorialsdojo.com/courses/linux-for-beginners-with-hands-on-labs/", class: "link-free", provider: "TD" },
+                        { text: "Learn Linux - TechKubo", url: "https://techkubo.com/tutorials/linux/", class: "link-free", provider: "TK" },
+                        { text: "PlayCode Linux Lab", url: "https://portal.tutorialsdojo.com/courses/playcloud-sandbox-aws/lessons/playclouds-linux-lab", class: "link-lab", provider: "TD" }
+                    ]
+                },
+                bash: {
+                    title: "📝 Bash Scripting",
+                    links: [
+                        { text: "Bash Scripting for Beginners with Hands-On Labs", url: "https://portal.tutorialsdojo.com/courses/bash-scripting-for-beginners-with-hands-on-labs/", class: "link-free", provider: "TD" }
+                    ]
+                },
+                python: {
+                    title: "🐍 Python Programming",
+                    links: [
+                        { text: "Python for Beginners with Hands-On Labs", url: "https://portal.tutorialsdojo.com/courses/python-for-beginners-with-hands-on-labs/", class: "link-free", provider: "TD" },
+                        { text: "Learn Python - TechKubo", url: "https://techkubo.com/tutorials/python/", class: "link-free", provider: "TK" },
+                        { text: "PlayCode Python IDE", url: "https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/", class: "link-lab", provider: "TD" }
+                    ]
+                },
+                git: {
+                    title: "🔀 Git Version Control",
+                    links: [
+                        { text: "Git for Beginners with Hands-On Labs", url: "https://portal.tutorialsdojo.com/courses/git-for-beginners-with-hands-on-labs/", class: "link-free", provider: "TD" },
+                        { text: "Learn Git - TechKubo", url: "https://techkubo.com/tutorials/git/", class: "link-free", provider: "TK" }
+                    ]
+                },
+                sql: {
+                    title: "🗄️ SQL Databases",
+                    links: [
+                        { text: "SQL for Beginners with Hands-On Labs", url: "https://portal.tutorialsdojo.com/courses/sql-for-beginners-with-hands-on-labs/", class: "link-free", provider: "TD" },
+                        { text: "Learn SQL - TechKubo", url: "https://techkubo.com/tutorials/sql/", class: "link-free", provider: "TK" },
+                        { text: "Interactive SQL Lab", url: "https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/", class: "link-lab", provider: "TD" }
+                    ]
+                },
+                postgres: {
+                    title: "🐘 PostgreSQL",
+                    links: [
+                        { text: "PostgreSQL Fundamentals", url: "https://portal.tutorialsdojo.com/courses/postgresql-fundamentals/", class: "link-free", provider: "TD" }
+                    ]
+                },
+                htmlcss: {
+                    title: "🎨 HTML & CSS",
+                    links: [
+                        { text: "Learn HTML - TechKubo", url: "https://techkubo.com/tutorials/html/", class: "link-free", provider: "TK" },
+                        { text: "Learn CSS - TechKubo", url: "https://techkubo.com/tutorials/css/", class: "link-free", provider: "TK" },
+                        { text: "PlayCode HTML + CSS + JS Lab", url: "https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/", class: "link-lab", provider: "TD" }
+                    ]
+                },
+                javascript: {
+                    title: "⚡ JavaScript",
+                    links: [
+                        { text: "Learn JavaScript - TechKubo", url: "https://techkubo.com/tutorials/javascript/", class: "link-free", provider: "TK" },
+                        { text: "PlayCode JavaScript Lab", url: "https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/", class: "link-lab", provider: "TD" }
+                    ]
+                },
+                react: {
+                    title: "⚛️ React",
+                    links: [
+                        { text: "Learn React - TechKubo", url: "https://techkubo.com/tutorials/react/", class: "link-free", provider: "TK" }
+                    ]
+                },
+                php: {
+                    title: "🌐 PHP Development",
+                    links: [
+                        { text: "Learn PHP - TechKubo", url: "https://techkubo.com/tutorials/php/", class: "link-free", provider: "TK" },
+                        { text: "PlayCode WordPress Lab", url: "https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/", class: "link-lab", provider: "TD" }
+                    ]
+                },
+                java: {
+                    title: "☕ Java Development",
+                    links: [
+                        { text: "Learn Java - TechKubo", url: "https://techkubo.com/tutorials/java/", class: "link-free", provider: "TK" }
+                    ]
+                },
+                go: {
+                    title: "🚀 Go Programming",
+                    links: [
+                        { text: "Learn Go - TechKubo", url: "https://techkubo.com/tutorials/go/", class: "link-free", provider: "TK" }
+                    ]
+                },
+                cpp: {
+                    title: "⚙️ C++ Programming",
+                    links: [
+                        { text: "Learn C++ - TechKubo", url: "https://techkubo.com/tutorials/cpp/", class: "link-free", provider: "TK" }
+                    ]
+                },
+                labs: {
+                    title: "🧪 Interactive Labs",
+                    links: [
+                        { text: "CodeQuest AI Programming Labs - From $19.99/mo", url: "https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/", class: "link-lab", provider: "TD" },
+                        { text: "SQL Hands-On Labs", url: "https://portal.tutorialsdojo.com/courses/sql-for-beginners-with-hands-on-labs/", class: "link-free", provider: "TD" },
+                        { text: "Linux Hands-On Labs", url: "https://portal.tutorialsdojo.com/courses/linux-for-beginners-with-hands-on-labs/", class: "link-free", provider: "TD" },
+                        { text: "Python Hands-On Labs", url: "https://portal.tutorialsdojo.com/courses/python-for-beginners-with-hands-on-labs/", class: "link-free", provider: "TD" }
+                    ]
+                }
+            };
+
+            function showLinks(nodeId) {
+                const overlay = document.getElementById('linkOverlay');
+                const title = document.getElementById('overlayTitle');
+                const linksContainer = document.getElementById('overlayLinks');
+                
+                const resource = resources[nodeId];
+                if (!resource) return;
+                
+                title.textContent = resource.title;
+                
+                linksContainer.innerHTML = '';
+                resource.links.forEach(link => {
+                    const a = document.createElement('a');
+                    a.href = link.url;
+                    a.target = '_blank';
+                    a.className = `overlay-link ${link.class}`;
+                    
+                    const text = document.createElement('span');
+                    text.textContent = link.text;
+                    a.appendChild(text);
+                    
+                    if (link.provider) {
+                        const badge = document.createElement('span');
+                        badge.className = `provider-badge badge-${link.provider.toLowerCase()}`;
+                        badge.textContent = link.provider === 'TD' ? 'Tutorials Dojo' : 'TechKubo';
+                        a.appendChild(badge);
+                    }
+                    
+                    linksContainer.appendChild(a);
+                });
+                
+                overlay.classList.add('active');
+            }
+
+            function closeOverlay() {
+                document.getElementById('linkOverlay').classList.remove('active');
+            }
+
+            document.addEventListener('click', function(event) {
+                const overlay = document.getElementById('linkOverlay');
+                if (event.target === overlay) {
+                    closeOverlay();
+                }
+            });
+
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
+                    closeOverlay();
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artificial Intelligence Learning Path - Tutorials Dojo & TechKubo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.6));
+            }
+            50% { 
+                filter: drop-shadow(0 0 15px rgba(167, 139, 250, 1));
+            }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes particles {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a0118 0%, #1a0b2e 50%, #16003b 100%);
+            color: #e9d5ff;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(167, 139, 250, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: 
+                linear-gradient(rgba(167, 139, 250, 0.05) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(167, 139, 250, 0.05) 2px, transparent 2px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #a78bfa;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            box-shadow: 0 0 10px rgba(167, 139, 250, 0.8);
+        }
+
+        .particle:nth-child(1) { left: 10%; animation: particles 15s linear infinite; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation: particles 18s linear infinite; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 30%; animation: particles 12s linear infinite; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 40%; animation: particles 20s linear infinite; animation-delay: 1s; }
+        .particle:nth-child(5) { left: 50%; animation: particles 16s linear infinite; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 60%; animation: particles 14s linear infinite; animation-delay: 5s; }
+        .particle:nth-child(7) { left: 70%; animation: particles 19s linear infinite; animation-delay: 2s; }
+        .particle:nth-child(8) { left: 80%; animation: particles 17s linear infinite; animation-delay: 4s; }
+        .particle:nth-child(9) { left: 90%; animation: particles 13s linear infinite; animation-delay: 1s; }
+        .particle:nth-child(10) { left: 15%; animation: particles 21s linear infinite; animation-delay: 6s; }
+
+        .nav-header {
+            background: rgba(10, 1, 24, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(167, 139, 250, 0.3);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: #e9d5ff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            display: block;
+        }
+
+        .nav-link:hover {
+            color: #a78bfa;
+            text-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(26, 11, 46, 0.95);
+            backdrop-filter: blur(10px);
+            min-width: 280px;
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            margin-top: 0.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            padding: 0.75rem 1.5rem;
+            display: block;
+            color: #e9d5ff;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(167, 139, 250, 0.2);
+            padding-left: 2rem;
+            color: #a78bfa;
+        }
+
+        .main-content {
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #3b82f6 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+            margin-bottom: 15px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            color: #c4b5fd;
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .flowchart-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .node {
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .node:hover .node-bg {
+            fill: url(#nodeGradientHover);
+        }
+
+        .node:hover .node-border {
+            stroke: #a78bfa;
+            stroke-width: 3;
+        }
+
+        .node:hover {
+            transform: translateY(-5px);
+        }
+
+        .node-bg {
+            transition: all 0.4s ease;
+        }
+
+        .node-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            fill: #e9d5ff;
+            pointer-events: none;
+        }
+
+        .node-desc {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            fill: #c4b5fd;
+            pointer-events: none;
+        }
+
+        .node-icon {
+            font-size: 28px;
+            pointer-events: none;
+        }
+
+        .connection {
+            stroke: #a78bfa;
+            stroke-width: 3;
+            fill: none;
+            stroke-linecap: square;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.6));
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        .arrow {
+            fill: #a78bfa;
+            filter: drop-shadow(0 0 5px rgba(167, 139, 250, 0.8));
+        }
+
+        .phase-label {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            fill: #a78bfa;
+        }
+
+        .phase-bg {
+            fill: rgba(167, 139, 250, 0.1);
+            stroke: #a78bfa;
+            stroke-width: 2;
+            rx: 12;
+        }
+
+        .link-overlay {
+            position: fixed;
+            background: linear-gradient(135deg, rgba(26, 11, 46, 0.95) 0%, rgba(22, 0, 59, 0.95) 100%);
+            border: 2px solid #a78bfa;
+            border-radius: 16px;
+            padding: 30px;
+            display: none;
+            z-index: 1000;
+            min-width: 380px;
+            max-width: 520px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(167, 139, 250, 0.3);
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            backdrop-filter: blur(10px);
+        }
+
+        .link-overlay.active {
+            display: block;
+            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -45%) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .overlay-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #e9d5ff;
+            border-bottom: 2px solid rgba(167, 139, 250, 0.3);
+            padding-bottom: 12px;
+        }
+
+        .overlay-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .overlay-link {
+            padding: 14px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: left;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95em;
+            border: 1px solid transparent;
+        }
+
+        .overlay-link::before {
+            content: '→';
+            font-size: 1.2em;
+            transition: transform 0.3s;
+        }
+
+        .overlay-link:hover::before {
+            transform: translateX(5px);
+        }
+
+        .link-free {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(22, 163, 74, 0.15) 100%);
+            color: #22c55e;
+            border-color: rgba(34, 197, 94, 0.3);
+        }
+
+        .link-free:hover {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.25) 0%, rgba(22, 163, 74, 0.25) 100%);
+            border-color: #22c55e;
+            box-shadow: 0 4px 20px rgba(34, 197, 94, 0.3);
+            transform: translateX(5px);
+        }
+
+        .link-premium {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(147, 51, 234, 0.15) 100%);
+            color: #a855f7;
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        .link-premium:hover {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.25) 0%, rgba(147, 51, 234, 0.25) 100%);
+            border-color: #a855f7;
+            box-shadow: 0 4px 20px rgba(168, 85, 247, 0.3);
+            transform: translateX(5px);
+        }
+
+        .link-video {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.15) 0%, rgba(219, 39, 119, 0.15) 100%);
+            color: #ec4899;
+            border-color: rgba(236, 72, 153, 0.3);
+        }
+
+        .link-video:hover {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.25) 0%, rgba(219, 39, 119, 0.25) 100%);
+            border-color: #ec4899;
+            box-shadow: 0 4px 20px rgba(236, 72, 153, 0.3);
+            transform: translateX(5px);
+        }
+
+        .link-lab {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(37, 99, 235, 0.15) 100%);
+            color: #3b82f6;
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .link-lab:hover {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.25) 0%, rgba(37, 99, 235, 0.25) 100%);
+            border-color: #3b82f6;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+            transform: translateX(5px);
+        }
+
+        .close-overlay {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-overlay:hover {
+            background: rgba(239, 68, 68, 0.4);
+            border-color: #ef4444;
+            transform: rotate(90deg);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+        }
+
+        .provider-badge {
+            font-size: 0.75em;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .badge-td {
+            background: rgba(167, 139, 250, 0.2);
+            color: #c4b5fd;
+            border: 1px solid rgba(167, 139, 250, 0.4);
+        }
+
+        .badge-tk {
+            background: rgba(139, 92, 246, 0.2);
+            color: #ddd6fe;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            svg {
+                overflow-x: auto;
+            }
+
+            .link-overlay {
+                min-width: 90%;
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <nav class="nav-header">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Tutorials Dojo</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="https://tutorialsdojo.com/about-us/" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="https://tutorialsdojo.com/blog/" class="nav-link">Blog</a></li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Playgrounds ▾</a>
+                    <div class="dropdown-content">
+                        <a href="https://portal.tutorialsdojo.com/courses/sql-for-beginners-with-hands-on-labs/">SQL for Beginners</a>
+                        <a href="https://portal.tutorialsdojo.com/courses/linux-for-beginners-with-hands-on-labs/">Linux for Beginners</a>
+                        <a href="https://portal.tutorialsdojo.com/courses/python-for-beginners-with-hands-on-labs/">Python for Beginners</a>
+                        <a href="https://portal.tutorialsdojo.com/courses/playcloud-sandbox-aws/">PlayCloud Sandbox</a>
+                        <a href="https://portal.tutorialsdojo.com/lab-library">Lab Library</a>
+                        <a href="https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/">CodeQuest AI Labs</a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Cheat Sheets ▾</a>
+                    <div class="dropdown-content">
+                        <a href="https://tutorialsdojo.com/aws-cheat-sheets/">AWS Cheat Sheets</a>
+                        <a href="https://tutorialsdojo.com/links-to-all-aws-cheat-sheets/">Other Cheat Sheets</a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Practice Exams ▾</a>
+                    <div class="dropdown-content">
+                        <a href="https://portal.tutorialsdojo.com/product-category/free-practice-exams/">Free</a>
+                        <a href="https://portal.tutorialsdojo.com/product-category/aws/aws-practice-exams/">Premium</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Artificial Intelligence Learning Path</h1>
+            <p>Master AI and Machine Learning with resources from Tutorials Dojo and TechKubo</p>
+        </div>
+
+        <div class="flowchart-container">
+            <svg viewBox="0 0 1400 5600" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="nodeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#1a0b2e;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#2d1b4e;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="nodeGradientHover" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#6b21a8;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+
+                <!-- PHASE 1: FOUNDATION -->
+                <rect class="phase-bg" x="450" y="20" width="500" height="50" />
+                <text class="phase-label" x="700" y="52" text-anchor="middle">Phase 1: Foundation Skills</text>
+
+                <!-- Start vertical -->
+                <path class="connection" d="M 700 70 L 700 140" />
+                <polygon class="arrow" points="700,145 695,135 705,135" />
+
+                <!-- Python (Left) -->
+                <g class="node" onclick="showLinks('python')">
+                    <rect class="node-bg" x="150" y="150" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="150" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="170" y="195">🐍</text>
+                    <text class="node-text" x="220" y="185" font-size="15">Python Programming</text>
+                    <text class="node-desc" x="220" y="210">Core language</text>
+                    <text class="node-desc" x="220" y="230" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- Horizontal to left, then down -->
+                <path class="connection" d="M 700 140 L 290 140 L 290 150" />
+                <polygon class="arrow" points="290,155 285,145 295,145" />
+
+                <!-- Down from Python, then horizontal right -->
+                <path class="connection" d="M 290 250 L 290 310 L 1110 310 L 1110 330" />
+                <polygon class="arrow" points="1110,335 1105,325 1115,325" />
+
+                <!-- Math & Stats (Right) -->
+                <g class="node" onclick="showLinks('math')">
+                    <rect class="node-bg" x="970" y="330" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="330" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="990" y="375">📐</text>
+                    <text class="node-text" x="1040" y="365" font-size="15">Math & Statistics</text>
+                    <text class="node-desc" x="1040" y="390">Linear algebra, calculus</text>
+                    <text class="node-desc" x="1040" y="410" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- Down from Math, then horizontal left -->
+                <path class="connection" d="M 1110 430 L 1110 490 L 290 490 L 290 510" />
+                <polygon class="arrow" points="290,515 285,505 295,505" />
+
+                <!-- Data Science (Left) -->
+                <g class="node" onclick="showLinks('datascience')">
+                    <rect class="node-bg" x="150" y="510" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="510" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="170" y="555">📊</text>
+                    <text class="node-text" x="220" y="545" font-size="15">Data Science Basics</text>
+                    <text class="node-desc" x="220" y="570">Data analysis</text>
+                    <text class="node-desc" x="220" y="590" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- PHASE 2: MACHINE LEARNING -->
+                <path class="connection" d="M 290 610 L 290 650 L 700 650 L 700 670" />
+                <polygon class="arrow" points="700,675 695,665 705,665" />
+
+                <rect class="phase-bg" x="400" y="680" width="600" height="50" />
+                <text class="phase-label" x="700" y="712" text-anchor="middle">Phase 2: Machine Learning Fundamentals</text>
+
+                <!-- Horizontal to right, then down -->
+                <path class="connection" d="M 700 730 L 1110 730 L 1110 790" />
+                <polygon class="arrow" points="1110,795 1105,785 1115,785" />
+
+                <!-- ML Basics (Right) -->
+                <g class="node" onclick="showLinks('ml')">
+                    <rect class="node-bg" x="970" y="790" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="790" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="990" y="835">🤖</text>
+                    <text class="node-text" x="1040" y="825" font-size="15">ML Fundamentals</text>
+                    <text class="node-desc" x="1040" y="850">Supervised learning</text>
+                    <text class="node-desc" x="1040" y="870" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- Down from ML, then horizontal left -->
+                <path class="connection" d="M 1110 890 L 1110 950 L 290 950 L 290 970" />
+                <polygon class="arrow" points="290,975 285,965 295,965" />
+
+                <!-- AI Fundamentals (Left) -->
+                <g class="node" onclick="showLinks('ai_basics')">
+                    <rect class="node-bg" x="150" y="970" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="970" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="170" y="1015">🧠</text>
+                    <text class="node-text" x="220" y="1005" font-size="15">AI Fundamentals</text>
+                    <text class="node-desc" x="220" y="1030">AI concepts</text>
+                    <text class="node-desc" x="220" y="1050" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- PHASE 3: DEEP LEARNING -->
+                <path class="connection" d="M 290 1070 L 290 1110 L 700 1110 L 700 1130" />
+                <polygon class="arrow" points="700,1135 695,1125 705,1125" />
+
+                <rect class="phase-bg" x="450" y="1140" width="500" height="50" />
+                <text class="phase-label" x="700" y="1172" text-anchor="middle">Phase 3: Deep Learning</text>
+
+                <!-- Horizontal to left, then down -->
+                <path class="connection" d="M 700 1190 L 290 1190 L 290 1260" />
+                <polygon class="arrow" points="290,1265 285,1255 295,1255" />
+
+                <!-- Neural Networks (Left) -->
+                <g class="node" onclick="showLinks('nn')">
+                    <rect class="node-bg" x="150" y="1260" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="1260" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="170" y="1305">🕸️</text>
+                    <text class="node-text" x="220" y="1295" font-size="15">Neural Networks</text>
+                    <text class="node-desc" x="220" y="1320">Deep learning basics</text>
+                    <text class="node-desc" x="220" y="1340" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- Down from NN, then horizontal right -->
+                <path class="connection" d="M 290 1360 L 290 1420 L 1110 1420 L 1110 1440" />
+                <polygon class="arrow" points="1110,1445 1105,1435 1115,1435" />
+
+                <!-- CNNs (Right) -->
+                <g class="node" onclick="showLinks('cnn')">
+                    <rect class="node-bg" x="970" y="1440" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="1440" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="990" y="1485">👁️</text>
+                    <text class="node-text" x="1040" y="1475" font-size="15">Computer Vision</text>
+                    <text class="node-desc" x="1040" y="1500">CNNs, image processing</text>
+                    <text class="node-desc" x="1040" y="1520" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- Down from CNNs, then horizontal left -->
+                <path class="connection" d="M 1110 1540 L 1110 1600 L 290 1600 L 290 1620" />
+                <polygon class="arrow" points="290,1625 285,1615 295,1615" />
+
+                <!-- NLP (Left) -->
+                <g class="node" onclick="showLinks('nlp')">
+                    <rect class="node-bg" x="150" y="1620" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="1620" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="170" y="1665">💬</text>
+                    <text class="node-text" x="220" y="1655" font-size="15">NLP & LLMs</text>
+                    <text class="node-desc" x="220" y="1680">Language models</text>
+                    <text class="node-desc" x="220" y="1700" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- PHASE 4: GENERATIVE AI -->
+                <path class="connection" d="M 290 1720 L 290 1760 L 700 1760 L 700 1780" />
+                <polygon class="arrow" points="700,1785 695,1775 705,1775" />
+
+                <rect class="phase-bg" x="400" y="1790" width="600" height="50" />
+                <text class="phase-label" x="700" y="1822" text-anchor="middle">Phase 4: Generative AI</text>
+
+                <!-- Horizontal to right, then down -->
+                <path class="connection" d="M 700 1840 L 1110 1840 L 1110 1900" />
+                <polygon class="arrow" points="1110,1905 1105,1895 1115,1895" />
+
+                <!-- GenAI (Right) -->
+                <g class="node" onclick="showLinks('genai')">
+                    <rect class="node-bg" x="970" y="1900" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="1900" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="990" y="1945">✨</text>
+                    <text class="node-text" x="1040" y="1935" font-size="15">Generative AI</text>
+                    <text class="node-desc" x="1040" y="1960">GANs, diffusion models</text>
+                    <text class="node-desc" x="1040" y="1980" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- Down from GenAI, then horizontal left -->
+                <path class="connection" d="M 1110 2000 L 1110 2060 L 290 2060 L 290 2080" />
+                <polygon class="arrow" points="290,2085 285,2075 295,2075" />
+
+                <!-- Prompt Engineering (Left) -->
+                <g class="node" onclick="showLinks('prompt')">
+                    <rect class="node-bg" x="150" y="2080" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="2080" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="170" y="2125">💭</text>
+                    <text class="node-text" x="220" y="2115" font-size="15">Prompt Engineering</text>
+                    <text class="node-desc" x="220" y="2140">AI interaction</text>
+                    <text class="node-desc" x="220" y="2160" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- PHASE 5: CLOUD AI -->
+                <path class="connection" d="M 290 2180 L 290 2220 L 700 2220 L 700 2240" />
+                <polygon class="arrow" points="700,2245 695,2235 705,2235" />
+
+                <rect class="phase-bg" x="450" y="2250" width="500" height="50" />
+                <text class="phase-label" x="700" y="2282" text-anchor="middle">Phase 5: Cloud AI Services</text>
+
+                <!-- Horizontal to left, then down -->
+                <path class="connection" d="M 700 2300 L 290 2300 L 290 2370" />
+                <polygon class="arrow" points="290,2375 285,2365 295,2365" />
+
+                <!-- SageMaker (Left) -->
+                <g class="node" onclick="showLinks('sagemaker')">
+                    <rect class="node-bg" x="150" y="2370" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="2370" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="170" y="2415">☁️</text>
+                    <text class="node-text" x="220" y="2405" font-size="15">Amazon SageMaker</text>
+                    <text class="node-desc" x="220" y="2430">Cloud ML platform</text>
+                    <text class="node-desc" x="220" y="2450" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- Down from SageMaker, then horizontal right -->
+                <path class="connection" d="M 290 2470 L 290 2530 L 1110 2530 L 1110 2550" />
+                <polygon class="arrow" points="1110,2555 1105,2545 1115,2545" />
+
+                <!-- Bedrock (Right) -->
+                <g class="node" onclick="showLinks('bedrock')">
+                    <rect class="node-bg" x="970" y="2550" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="2550" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="990" y="2595">🪨</text>
+                    <text class="node-text" x="1040" y="2585" font-size="15">Amazon Bedrock</text>
+                    <text class="node-desc" x="1040" y="2610">Foundation models</text>
+                    <text class="node-desc" x="1040" y="2630" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- Down from Bedrock, then horizontal left -->
+                <path class="connection" d="M 1110 2650 L 1110 2710 L 290 2710 L 290 2730" />
+                <polygon class="arrow" points="290,2735 285,2725 295,2725" />
+
+                <!-- AI Services (Left) -->
+                <g class="node" onclick="showLinks('ai_services')">
+                    <rect class="node-bg" x="150" y="2730" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="2730" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="170" y="2775">🔧</text>
+                    <text class="node-text" x="220" y="2765" font-size="15">AWS AI Services</text>
+                    <text class="node-desc" x="220" y="2790">Rekognition, Polly, etc</text>
+                    <text class="node-desc" x="220" y="2810" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- PHASE 6: MLOPS -->
+                <path class="connection" d="M 290 2830 L 290 2870 L 700 2870 L 700 2890" />
+                <polygon class="arrow" points="700,2895 695,2885 705,2885" />
+
+                <rect class="phase-bg" x="450" y="2900" width="500" height="50" />
+                <text class="phase-label" x="700" y="2932" text-anchor="middle">Phase 6: MLOps & Deployment</text>
+
+                <!-- Horizontal to right, then down -->
+                <path class="connection" d="M 700 2950 L 1110 2950 L 1110 3010" />
+                <polygon class="arrow" points="1110,3015 1105,3005 1115,3005" />
+
+                <!-- MLOps (Right) -->
+                <g class="node" onclick="showLinks('mlops')">
+                    <rect class="node-bg" x="970" y="3010" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="3010" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="990" y="3055">🚀</text>
+                    <text class="node-text" x="1040" y="3045" font-size="15">MLOps</text>
+                    <text class="node-desc" x="1040" y="3070">Model deployment</text>
+                    <text class="node-desc" x="1040" y="3090" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- Down from MLOps, then horizontal left -->
+                <path class="connection" d="M 1110 3110 L 1110 3170 L 290 3170 L 290 3190" />
+                <polygon class="arrow" points="290,3195 285,3185 295,3185" />
+
+                <!-- Model Optimization (Left) -->
+                <g class="node" onclick="showLinks('optimization')">
+                    <rect class="node-bg" x="150" y="3190" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="3190" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="170" y="3235">⚡</text>
+                    <text class="node-text" x="220" y="3225" font-size="15">Model Optimization</text>
+                    <text class="node-desc" x="220" y="3250">Performance tuning</text>
+                    <text class="node-desc" x="220" y="3270" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- PHASE 7: RESPONSIBLE AI -->
+                <path class="connection" d="M 290 3290 L 290 3330 L 700 3330 L 700 3350" />
+                <polygon class="arrow" points="700,3355 695,3345 705,3345" />
+
+                <rect class="phase-bg" x="450" y="3360" width="500" height="50" />
+                <text class="phase-label" x="700" y="3392" text-anchor="middle">Phase 7: Responsible AI</text>
+
+                <!-- Horizontal to left, then down -->
+                <path class="connection" d="M 700 3410 L 290 3410 L 290 3480" />
+                <polygon class="arrow" points="290,3485 285,3475 295,3475" />
+
+                <!-- AI Ethics (Left) -->
+                <g class="node" onclick="showLinks('ethics')">
+                    <rect class="node-bg" x="150" y="3480" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="3480" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="170" y="3525">⚖️</text>
+                    <text class="node-text" x="220" y="3515" font-size="15">AI Ethics & Bias</text>
+                    <text class="node-desc" x="220" y="3540">Responsible AI</text>
+                    <text class="node-desc" x="220" y="3560" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- Down from Ethics, then horizontal right -->
+                <path class="connection" d="M 290 3580 L 290 3640 L 1110 3640 L 1110 3660" />
+                <polygon class="arrow" points="1110,3665 1105,3655 1115,3655" />
+
+                <!-- Security (Right) -->
+                <g class="node" onclick="showLinks('security')">
+                    <rect class="node-bg" x="970" y="3660" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="3660" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="990" y="3705">🔒</text>
+                    <text class="node-text" x="1040" y="3695" font-size="15">AI Security</text>
+                    <text class="node-desc" x="1040" y="3720">Governance & compliance</text>
+                    <text class="node-desc" x="1040" y="3740" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- PHASE 8: CERTIFICATIONS -->
+                <path class="connection" d="M 1110 3760 L 1110 3800 L 700 3800 L 700 3820" />
+                <polygon class="arrow" points="700,3825 695,3815 705,3815" />
+
+                <rect class="phase-bg" x="400" y="3830" width="600" height="50" />
+                <text class="phase-label" x="700" y="3862" text-anchor="middle">Phase 8: AI Certifications</text>
+
+                <!-- Horizontal to right, then down -->
+                <path class="connection" d="M 700 3880 L 1110 3880 L 1110 3940" />
+                <polygon class="arrow" points="1110,3945 1105,3935 1115,3935" />
+
+                <!-- AI Practitioner (Right) -->
+                <g class="node" onclick="showLinks('aif')">
+                    <rect class="node-bg" x="970" y="3940" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="3940" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="990" y="3985">🎓</text>
+                    <text class="node-text" x="1040" y="3975" font-size="14">AI Practitioner</text>
+                    <text class="node-desc" x="1040" y="4000">AIF-C01</text>
+                    <text class="node-desc" x="1040" y="4020" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- Down from AI Practitioner, then horizontal left -->
+                <path class="connection" d="M 1110 4040 L 1110 4100 L 290 4100 L 290 4120" />
+                <polygon class="arrow" points="290,4125 285,4115 295,4115" />
+
+                <!-- ML Engineer (Left) -->
+                <g class="node" onclick="showLinks('mla')">
+                    <rect class="node-bg" x="150" y="4120" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="150" y="4120" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="170" y="4165">🏆</text>
+                    <text class="node-text" x="220" y="4155" font-size="14">ML Engineer</text>
+                    <text class="node-desc" x="220" y="4180">MLA-C01</text>
+                    <text class="node-desc" x="220" y="4200" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- Down from ML Engineer, then horizontal right -->
+                <path class="connection" d="M 290 4220 L 290 4280 L 1110 4280 L 1110 4300" />
+                <polygon class="arrow" points="1110,4305 1105,4295 1115,4295" />
+
+                <!-- ML Specialty (Right) -->
+                <g class="node" onclick="showLinks('mls')">
+                    <rect class="node-bg" x="970" y="4300" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="970" y="4300" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="990" y="4345">⭐</text>
+                    <text class="node-text" x="1040" y="4335" font-size="14">ML Specialty</text>
+                    <text class="node-desc" x="1040" y="4360">MLS-C01</text>
+                    <text class="node-desc" x="1040" y="4380" fill="#a78bfa">Explore →</text>
+                </g>
+
+                <!-- PHASE 9: PRACTICE -->
+                <path class="connection" d="M 1110 4400 L 1110 4440 L 700 4440 L 700 4460" />
+                <polygon class="arrow" points="700,4465 695,4455 705,4455" />
+
+                <rect class="phase-bg" x="450" y="4470" width="500" height="50" />
+                <text class="phase-label" x="700" y="4502" text-anchor="middle">Phase 9: Hands-On Practice</text>
+
+                <path class="connection" d="M 700 4520 L 700 4580" />
+                <polygon class="arrow" points="700,4585 695,4575 705,4575" />
+
+                <!-- Labs (Center) -->
+                <g class="node" onclick="showLinks('labs')">
+                    <rect class="node-bg" x="560" y="4580" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="560" y="4580" width="280" height="100" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" />
+                    <text class="node-icon" x="580" y="4625">🧪</text>
+                    <text class="node-text" x="630" y="4615" font-size="15">Labs & Projects</text>
+                    <text class="node-desc" x="630" y="4640">Real-world practice</text>
+                    <text class="node-desc" x="630" y="4660" fill="#a78bfa">Explore →</text>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <div id="linkOverlay" class="link-overlay">
+        <button class="close-overlay" onclick="closeOverlay()">×</button>
+        <div class="overlay-title" id="overlayTitle"></div>
+        <div class="overlay-links" id="overlayLinks"></div>
+    </div>
+
+    <script>
+        const resources = {
+            python: {
+                title: "🐍 Python Programming",
+                links: [
+                    { text: "Python for Beginners with Hands-On Labs", url: "https://portal.tutorialsdojo.com/courses/python-for-beginners-with-hands-on-labs/", class: "link-free", provider: "TD" },
+                    { text: "Learn Python - TechKubo", url: "https://techkubo.com/tutorials/python/", class: "link-free", provider: "TK" },
+                    { text: "Python IDE Lab", url: "https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/", class: "link-lab", provider: "TD" }
+                ]
+            },
+            math: {
+                title: "📐 Math & Statistics",
+                links: [
+                    { text: "The Elements of Data Science", url: "https://portal.tutorialsdojo.com/courses/the-elements-of-data-science/", class: "link-free", provider: "TD" },
+                    { text: "Data Analytics Fundamentals", url: "https://portal.tutorialsdojo.com/courses/data-analytics-fundamentals/", class: "link-free", provider: "TD" }
+                ]
+            },
+            datascience: {
+                title: "📊 Data Science Basics",
+                links: [
+                    { text: "The Elements of Data Science", url: "https://portal.tutorialsdojo.com/courses/the-elements-of-data-science/", class: "link-free", provider: "TD" },
+                    { text: "Data Analytics Fundamentals", url: "https://portal.tutorialsdojo.com/courses/data-analytics-fundamentals/", class: "link-free", provider: "TD" },
+                    { text: "Data Science Capstone", url: "https://portal.tutorialsdojo.com/courses/data-science-capstone-real-world-ml-decisions/", class: "link-free", provider: "TD" },
+                    { text: "PlayCode AI: Python Data Science Lab", url: "https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/", class: "link-lab", provider: "TD" }
+                ]
+            },
+            ml: {
+                title: "🤖 Machine Learning Fundamentals",
+                links: [
+                    { text: "Fundamentals of ML and AI", url: "https://portal.tutorialsdojo.com/courses/fundamentals-of-machine-learning-and-artificial-intelligence/", class: "link-free", provider: "TD" },
+                    { text: "AWS Machine Learning Services Overview", url: "https://portal.tutorialsdojo.com/courses/aws-machine-learning-services-overview/", class: "link-free", provider: "TD" },
+                    { text: "Building ML Ready Organization", url: "https://portal.tutorialsdojo.com/courses/building-a-machine-learning-ready-organization/", class: "link-free", provider: "TD" }
+                ]
+            },
+            ai_basics: {
+                title: "🧠 AI Fundamentals",
+                links: [
+                    { text: "Exploring AI Use Cases", url: "https://portal.tutorialsdojo.com/courses/exploring-artificial-intelligence-use-cases-and-applications/", class: "link-free", provider: "TD" },
+                    { text: "Fundamentals of ML and AI", url: "https://portal.tutorialsdojo.com/courses/fundamentals-of-machine-learning-and-artificial-intelligence/", class: "link-free", provider: "TD" },
+                    { text: "Introduction to ML: Art of Possible", url: "https://portal.tutorialsdojo.com/courses/introduction-to-machine-learning-art-of-the-possible/", class: "link-free", provider: "TD" }
+                ]
+            },
+            nn: {
+                title: "🕸️ Neural Networks & Deep Learning",
+                links: [
+                    { text: "AWS Foundations: ML Basics", url: "https://portal.tutorialsdojo.com/courses/aws-foundations-machine-learning-basics/", class: "link-free", provider: "TD" },
+                    { text: "Developing ML Solutions", url: "https://portal.tutorialsdojo.com/courses/developing-machine-learning-solutions/", class: "link-free", provider: "TD" }
+                ]
+            },
+            cnn: {
+                title: "👁️ Computer Vision",
+                links: [
+                    { text: "Computer Vision with GluonCV", url: "https://portal.tutorialsdojo.com/courses/computer-vision-with-gluoncv/", class: "link-free", provider: "TD" },
+                    { text: "Amazon Rekognition Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-rekognition-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "PlayCode AI: Neural Network Visualizer", url: "https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/", class: "link-lab", provider: "TD" }
+                ]
+            },
+            nlp: {
+                title: "💬 NLP & Language Models",
+                links: [
+                    { text: "Amazon Polly Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-polly-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "Amazon Transcribe Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-transcribe-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "Amazon Lex Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-lex-getting-started/", class: "link-free", provider: "TD" }
+                ]
+            },
+            genai: {
+                title: "✨ Generative AI",
+                links: [
+                    { text: "Introduction to Generative AI", url: "https://portal.tutorialsdojo.com/courses/introduction-to-generative-ai-art-of-the-possible/", class: "link-free", provider: "TD" },
+                    { text: "Building GenAI Ready Organization", url: "https://portal.tutorialsdojo.com/courses/building-a-generative-ai-ready-organization/", class: "link-free", provider: "TD" },
+                    { text: "Developing GenAI Solutions", url: "https://portal.tutorialsdojo.com/courses/developing-generative-artificial-intelligence-solutions/", class: "link-free", provider: "TD" },
+                    { text: "GenAI in Action: Real-World Use Cases", url: "https://portal.tutorialsdojo.com/courses/generative-ai-in-action-real-world-use-cases/", class: "link-free", provider: "TD" },
+                    { text: "Chalk Talks: Generative AI on AWS", url: "https://portal.tutorialsdojo.com/courses/chalk-talks-generative-ai-on-aws/", class: "link-free", provider: "TD" }
+                ]
+            },
+            prompt: {
+                title: "💭 Prompt Engineering",
+                links: [
+                    { text: "Essentials of Prompt Engineering", url: "https://portal.tutorialsdojo.com/courses/essentials-of-prompt-engineering/", class: "link-free", provider: "TD" },
+                    { text: "Planning a GenAI Project", url: "https://portal.tutorialsdojo.com/courses/planning-a-generative-ai-project/", class: "link-free", provider: "TD" }
+                ]
+            },
+            sagemaker: {
+                title: "☁️ Amazon SageMaker",
+                links: [
+                    { text: "Amazon SageMaker AI Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-sagemaker-ai-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "Introduction to Amazon SageMaker", url: "https://portal.tutorialsdojo.com/courses/introduction-to-amazon-sagemaker/", class: "link-free", provider: "TD" },
+                    { text: "AWS Foundations: SageMaker Help", url: "https://portal.tutorialsdojo.com/courses/aws-foundations-how-amazon-sagemaker-can-help/", class: "link-free", provider: "TD" }
+                ]
+            },
+            bedrock: {
+                title: "🪨 Amazon Bedrock",
+                links: [
+                    { text: "Amazon Bedrock Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-bedrock-getting-started/", class: "link-free", provider: "TD" }
+                ]
+            },
+            ai_services: {
+                title: "🔧 AWS AI Services",
+                links: [
+                    { text: "Amazon Rekognition Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-rekognition-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "Amazon Polly Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-polly-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "Amazon Transcribe Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-transcribe-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "Amazon Lex Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-lex-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "Amazon Kendra Getting Started", url: "https://portal.tutorialsdojo.com/courses/amazon-kendra-getting-started/", class: "link-free", provider: "TD" },
+                    { text: "Amazon Personalize Getting Started", url: "https://portal.tutorialsdojo.com/courses/getting-started-with-amazon-personalize/", class: "link-free", provider: "TD" }
+                ]
+            },
+            mlops: {
+                title: "🚀 MLOps & Deployment",
+                links: [
+                    { text: "Planning a ML Project", url: "https://portal.tutorialsdojo.com/courses/planning-a-machine-learning-project/", class: "link-free", provider: "TD" },
+                    { text: "Developing ML Solutions", url: "https://portal.tutorialsdojo.com/courses/developing-machine-learning-solutions/", class: "link-free", provider: "TD" }
+                ]
+            },
+            optimization: {
+                title: "⚡ Model Optimization",
+                links: [
+                    { text: "Optimizing Foundation Models", url: "https://portal.tutorialsdojo.com/courses/optimizing-foundation-models/", class: "link-free", provider: "TD" }
+                ]
+            },
+            ethics: {
+                title: "⚖️ AI Ethics & Responsible AI",
+                links: [
+                    { text: "Introduction to Responsible AI", url: "https://portal.tutorialsdojo.com/courses/introduction-to-responsible-ai/", class: "link-free", provider: "TD" },
+                    { text: "Responsible AI Practices", url: "https://portal.tutorialsdojo.com/courses/responsible-artificial-intelligence-practices/", class: "link-free", provider: "TD" }
+                ]
+            },
+            security: {
+                title: "🔒 AI Security & Governance",
+                links: [
+                    { text: "Security, Compliance & Governance for AI", url: "https://portal.tutorialsdojo.com/courses/security-compliance-and-governance-for-ai-solutions/", class: "link-free", provider: "TD" }
+                ]
+            },
+            aif: {
+                title: "🎓 AWS AI Practitioner (AIF-C01)",
+                links: [
+                    { text: "Video Course - $9.99", url: "https://portal.tutorialsdojo.com/courses/aws-certified-ai-practitioner-aif-c01-video-course/", class: "link-video", provider: "TD" },
+                    { text: "Practice Exams - $14.99", url: "https://portal.tutorialsdojo.com/product/aws-certified-ai-practitioner-practice-exams/", class: "link-premium", provider: "TD" },
+                    { text: "Study Guide eBook - $4.99", url: "https://portal.tutorialsdojo.com/product/study-guide-ebook-aws-certified-ai-practitioner-aif-c01/", class: "link-premium", provider: "TD" }
+                ]
+            },
+            mla: {
+                title: "🏆 AWS ML Engineer Associate (MLA-C01)",
+                links: [
+                    { text: "Practice Exams - $14.99", url: "https://portal.tutorialsdojo.com/product/aws-certified-machine-learning-engineer-associate-practice-exams/", class: "link-premium", provider: "TD" },
+                    { text: "Study Guide eBook - $6.99", url: "https://portal.tutorialsdojo.com/product/study-guide-ebook-aws-certified-machine-learning-engineer-associate-mla-c01/", class: "link-premium", provider: "TD" }
+                ]
+            },
+            mls: {
+                title: "⭐ AWS ML Specialty (MLS-C01)",
+                links: [
+                    { text: "Practice Exams - $17.99", url: "https://portal.tutorialsdojo.com/product/aws-certified-machine-learning-specialty-practice-exams/", class: "link-premium", provider: "TD" },
+                    { text: "Exam Readiness Course - FREE", url: "https://portal.tutorialsdojo.com/courses/exam-readiness-aws-certified-machine-learning-specialty-mls-c01/", class: "link-free", provider: "TD" }
+                ]
+            },
+            labs: {
+                title: "🧪 Labs & Hands-On Practice",
+                links: [
+                    { text: "PlayCode AI: JupyterLab", url: "https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/", class: "link-lab", provider: "TD" },
+                    { text: "PlayCode AI: Neural Network Visualizer", url: "https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/", class: "link-lab", provider: "TD" },
+                    { text: "PlayCode AI: Python Data Science Lab", url: "https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/", class: "link-lab", provider: "TD" },
+                    { text: "CodeQuest AI Labs - From $19.99/mo", url: "https://portal.tutorialsdojo.com/courses/codequest-ai-powered-programming-labs/", class: "link-lab", provider: "TD" },
+                    { text: "All-In Cloud Access - From $24.99/mo", url: "https://portal.tutorialsdojo.com/product/all-in-cloud-access-courses-playcloud-sandbox-aws/", class: "link-lab", provider: "TD" }
+                ]
+            }
+        };
+
+        function showLinks(nodeId) {
+            const overlay = document.getElementById('linkOverlay');
+            const title = document.getElementById('overlayTitle');
+            const linksContainer = document.getElementById('overlayLinks');
+            
+            const resource = resources[nodeId];
+            if (!resource) return;
+            
+            title.textContent = resource.title;
+            
+            linksContainer.innerHTML = '';
+            resource.links.forEach(link => {
+                const a = document.createElement('a');
+                a.href = link.url;
+                a.target = '_blank';
+                a.className = `overlay-link ${link.class}`;
+                
+                const text = document.createElement('span');
+                text.textContent = link.text;
+                a.appendChild(text);
+                
+                if (link.provider) {
+                    const badge = document.createElement('span');
+                    badge.className = `provider-badge badge-${link.provider.toLowerCase()}`;
+                    badge.textContent = link.provider === 'TD' ? 'Tutorials Dojo' : 'TechKubo';
+                    a.appendChild(badge);
+                }
+                
+                linksContainer.appendChild(a);
+            });
+            
+            overlay.classList.add('active');
+        }
+
+        function closeOverlay() {
+            document.getElementById('linkOverlay').classList.remove('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            const overlay = document.getElementById('linkOverlay');
+            if (event.target === overlay) {
+                closeOverlay();
+            }
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeOverlay();
+            }
+        });
+    </script>
+</body>
+</html>
+

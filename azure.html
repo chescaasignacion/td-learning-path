@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Learning Path - Tutorials Dojo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.6));
+            }
+            50% { 
+                filter: drop-shadow(0 0 15px rgba(139, 92, 246, 1));
+            }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes particles {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #0078d4;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            box-shadow: 0 0 10px rgba(0, 120, 212, 0.8);
+        }
+
+        .particle:nth-child(1) { left: 10%; animation: particles 15s linear infinite; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation: particles 18s linear infinite; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 30%; animation: particles 12s linear infinite; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 40%; animation: particles 20s linear infinite; animation-delay: 1s; }
+        .particle:nth-child(5) { left: 50%; animation: particles 16s linear infinite; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 60%; animation: particles 14s linear infinite; animation-delay: 5s; }
+        .particle:nth-child(7) { left: 70%; animation: particles 19s linear infinite; animation-delay: 2s; }
+        .particle:nth-child(8) { left: 80%; animation: particles 17s linear infinite; animation-delay: 4s; }
+        .particle:nth-child(9) { left: 90%; animation: particles 13s linear infinite; animation-delay: 1s; }
+        .particle:nth-child(10) { left: 15%; animation: particles 21s linear infinite; animation-delay: 6s; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0c1e3d 0%, #1a3a5c 50%, #0f2744 100%);
+            color: #e0e7ff;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .nav-header {
+            background: rgba(15, 12, 41, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 120, 212, 0.3);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0078d4 0%, #00bcf2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: #e0e7ff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            display: block;
+        }
+
+        .nav-link:hover {
+            color: #0078d4;
+            text-shadow: 0 0 10px rgba(0, 120, 212, 0.5);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(30, 27, 75, 0.95);
+            backdrop-filter: blur(10px);
+            min-width: 280px;
+            border: 1px solid rgba(0, 120, 212, 0.3);
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            margin-top: 0.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            padding: 0.75rem 1.5rem;
+            display: block;
+            color: #e0e7ff;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(0, 120, 212, 0.2);
+            padding-left: 2rem;
+            color: #0078d4;
+        }
+
+        .main-content {
+            padding: 40px 20px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 120, 212, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(0, 188, 242, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: 
+                linear-gradient(rgba(0, 120, 212, 0.05) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(0, 120, 212, 0.05) 2px, transparent 2px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            background: linear-gradient(135deg, #0078d4 0%, #00bcf2 50%, #0078d4 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+            margin-bottom: 15px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            color: #a5b4fc;
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .flowchart-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .node {
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .node:hover .node-bg {
+            fill: url(#nodeGradientHover);
+        }
+
+        .node:hover .node-border {
+            stroke: #0078d4;
+            stroke-width: 3;
+        }
+
+        .node:hover {
+            transform: translateY(-5px);
+        }
+
+        .node-bg {
+            transition: all 0.4s ease;
+        }
+
+        .node-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            fill: #e0e7ff;
+            pointer-events: none;
+        }
+
+        .node-desc {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            fill: #a5b4fc;
+            pointer-events: none;
+        }
+
+        .node-icon {
+            font-size: 24px;
+            pointer-events: none;
+        }
+
+        .connection {
+            stroke: #0078d4;
+            stroke-width: 3;
+            fill: none;
+            stroke-linecap: round;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 8px rgba(0, 120, 212, 0.6));
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        .arrow {
+            fill: #0078d4;
+            filter: drop-shadow(0 0 5px rgba(0, 120, 212, 0.8));
+        }
+
+        .phase-label {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+            fill: #0078d4;
+        }
+
+        .phase-bg {
+            fill: rgba(0, 120, 212, 0.1);
+            stroke: #0078d4;
+            stroke-width: 2;
+            rx: 12;
+        }
+
+        .link-overlay {
+            position: fixed;
+            background: linear-gradient(135deg, rgba(30, 27, 75, 0.95) 0%, rgba(42, 38, 95, 0.95) 100%);
+            border: 2px solid #0078d4;
+            border-radius: 16px;
+            padding: 30px;
+            display: none;
+            z-index: 1000;
+            min-width: 380px;
+            max-width: 520px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 120, 212, 0.3);
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            backdrop-filter: blur(10px);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .link-overlay.active {
+            display: block;
+            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -45%) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .overlay-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #e0e7ff;
+            border-bottom: 2px solid rgba(0, 120, 212, 0.3);
+            padding-bottom: 12px;
+        }
+
+        .overlay-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .overlay-link {
+            padding: 14px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: left;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95em;
+            border: 1px solid transparent;
+        }
+
+        .overlay-link::before {
+            content: '→';
+            font-size: 1.2em;
+            transition: transform 0.3s;
+        }
+
+        .overlay-link:hover::before {
+            transform: translateX(5px);
+        }
+
+        .link-free {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(5, 150, 105, 0.15) 100%);
+            color: #10b981;
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .link-free:hover {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(5, 150, 105, 0.25) 100%);
+            border-color: #10b981;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+            transform: translateX(5px);
+        }
+
+        .link-premium {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(217, 119, 6, 0.15) 100%);
+            color: #f59e0b;
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .link-premium:hover {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(217, 119, 6, 0.25) 100%);
+            border-color: #f59e0b;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+            transform: translateX(5px);
+        }
+
+        .link-lab {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(37, 99, 235, 0.15) 100%);
+            color: #3b82f6;
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .link-lab:hover {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.25) 0%, rgba(37, 99, 235, 0.25) 100%);
+            border-color: #3b82f6;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+            transform: translateX(5px);
+        }
+
+        .close-overlay {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-overlay:hover {
+            background: rgba(239, 68, 68, 0.4);
+            border-color: #ef4444;
+            transform: rotate(90deg);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+        }
+
+        .provider-badge {
+            font-size: 0.75em;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-left: auto;
+            background: rgba(0, 120, 212, 0.2);
+            color: #00bcf2;
+            border: 1px solid rgba(0, 120, 212, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            svg {
+                overflow-x: auto;
+            }
+
+            .link-overlay {
+                min-width: 90%;
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <nav class="nav-header">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Tutorials Dojo</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="https://tutorialsdojo.com/about-us/" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="https://tutorialsdojo.com/blog/" class="nav-link">Blog</a></li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Playgrounds ▾</a>
+                    <div class="dropdown-content">
+                        <a href="https://portal.tutorialsdojo.com/courses/sql-for-beginners-with-hands-on-labs/">SQL for Beginners</a>
+                        <a href="https://portal.tutorialsdojo.com/courses/linux-for-beginners-with-hands-on-labs/">Linux for Beginners</a>
+                        <a href="https://portal.tutorialsdojo.com/courses/python-for-beginners-with-hands-on-labs/">Python for Beginners</a>
+                        <a href="https://portal.tutorialsdojo.com/product/azure-playcloud-labs/">Azure PlayCloud Labs</a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Practice Exams ▾</a>
+                    <div class="dropdown-content">
+                        <a href="https://portal.tutorialsdojo.com/product-category/free-practice-exams/">Free</a>
+                        <a href="https://portal.tutorialsdojo.com/product-category/azure/azure-practice-exams/">Azure Exams</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Azure Learning Path</h1>
+            <p>Master Microsoft Azure from fundamentals to expert-level certifications with Tutorials Dojo</p>
+        </div>
+
+        <div class="flowchart-container">
+            <svg viewBox="0 0 1200 3200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="nodeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#1e3a5c;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#0c1e3d;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="nodeGradientHover" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#0078d4;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#005a9e;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+
+                <!-- PHASE 1: FUNDAMENTALS -->
+                <rect class="phase-bg" x="300" y="20" width="600" height="40" />
+                <text class="phase-label" x="600" y="48" text-anchor="middle">Phase 1: Azure Fundamentals</text>
+
+                <!-- Connection: Phase 1 to AZ-900 -->
+                <path class="connection" d="M 600 60 L 600 95" />
+                <polygon class="arrow" points="600,100 595,90 605,90" />
+
+                <!-- AZ-900 -->
+                <g class="node" onclick="showLinks('az900')">
+                    <rect class="node-bg" x="480" y="100" width="240" height="90" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="480" y="100" width="240" height="90" rx="12" fill="none" stroke="#0078d4" stroke-width="2" />
+                    <text class="node-icon" x="495" y="140">☁️</text>
+                    <text class="node-text" x="535" y="135" font-size="15">AZ-900</text>
+                    <text class="node-desc" x="535" y="155">Azure Fundamentals</text>
+                    <text class="node-desc" x="535" y="172" fill="#0078d4">Explore →</text>
+                </g>
+
+                <!-- Connection: AZ-900 to AI-900 -->
+                <path class="connection" d="M 600 190 L 600 240" />
+                <polygon class="arrow" points="600,245 595,235 605,235" />
+
+                <!-- AI-900 -->
+                <g class="node" onclick="showLinks('ai900')">
+                    <rect class="node-bg" x="480" y="250" width="240" height="90" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="480" y="250" width="240" height="90" rx="12" fill="none" stroke="#0078d4" stroke-width="2" />
+                    <text class="node-icon" x="495" y="290">🤖</text>
+                    <text class="node-text" x="535" y="285" font-size="15">AI-900</text>
+                    <text class="node-desc" x="535" y="305">AI Fundamentals</text>
+                    <text class="node-desc" x="535" y="322" fill="#0078d4">Explore →</text>
+                </g>
+
+                <!-- PHASE 2: ASSOCIATE LEVEL -->
+                <rect class="phase-bg" x="250" y="390" width="700" height="40" />
+                <text class="phase-label" x="600" y="418" text-anchor="middle">Phase 2: Associate Certifications</text>
+
+                <!-- Connection: AI-900 to Phase 2 -->
+                <path class="connection" d="M 600 340 L 600 390" />
+                
+                <!-- Connection: Phase 2 to AZ-104 -->
+                <path class="connection" d="M 600 430 L 600 485" />
+                <polygon class="arrow" points="600,490 595,480 605,480" />
+
+                <!-- AZ-104 -->
+                <g class="node" onclick="showLinks('az104')">
+                    <rect class="node-bg" x="480" y="490" width="240" height="90" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="480" y="490" width="240" height="90" rx="12" fill="none" stroke="#0078d4" stroke-width="2" />
+                    <text class="node-icon" x="495" y="530">⚙️</text>
+                    <text class="node-text" x="535" y="525" font-size="15">AZ-104</text>
+                    <text class="node-desc" x="535" y="545">Administrator</text>
+                    <text class="node-desc" x="535" y="562" fill="#0078d4">Explore →</text>
+                </g>
+
+                <!-- Connection: AZ-104 to AZ-204 -->
+                <path class="connection" d="M 600 580 L 600 630" />
+                <polygon class="arrow" points="600,635 595,625 605,625" />
+
+                <!-- AZ-204 -->
+                <g class="node" onclick="showLinks('az204')">
+                    <rect class="node-bg" x="480" y="640" width="240" height="90" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="480" y="640" width="240" height="90" rx="12" fill="none" stroke="#0078d4" stroke-width="2" />
+                    <text class="node-icon" x="495" y="680">👨‍💻</text>
+                    <text class="node-text" x="535" y="675" font-size="15">AZ-204</text>
+                    <text class="node-desc" x="535" y="695">Developer</text>
+                    <text class="node-desc" x="535" y="712" fill="#0078d4">Explore →</text>
+                </g>
+
+                <!-- Connection: AZ-204 to AZ-500 -->
+                <path class="connection" d="M 600 730 L 600 780" />
+                <polygon class="arrow" points="600,785 595,775 605,775" />
+
+                <!-- AZ-500 -->
+                <g class="node" onclick="showLinks('az500')">
+                    <rect class="node-bg" x="480" y="790" width="240" height="90" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="480" y="790" width="240" height="90" rx="12" fill="none" stroke="#0078d4" stroke-width="2" />
+                    <text class="node-icon" x="495" y="830">🔐</text>
+                    <text class="node-text" x="535" y="825" font-size="15">AZ-500</text>
+                    <text class="node-desc" x="535" y="845">Security Engineer</text>
+                    <text class="node-desc" x="535" y="862" fill="#0078d4">Explore →</text>
+                </g>
+
+                <!-- Connection: AZ-500 to AI-102 -->
+                <path class="connection" d="M 600 880 L 600 930" />
+                <polygon class="arrow" points="600,935 595,925 605,925" />
+
+                <!-- AI-102 -->
+                <g class="node" onclick="showLinks('ai102')">
+                    <rect class="node-bg" x="480" y="940" width="240" height="90" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="480" y="940" width="240" height="90" rx="12" fill="none" stroke="#0078d4" stroke-width="2" />
+                    <text class="node-icon" x="495" y="980">🧠</text>
+                    <text class="node-text" x="535" y="975" font-size="15">AI-102</text>
+                    <text class="node-desc" x="535" y="995">AI Engineer</text>
+                    <text class="node-desc" x="535" y="1012" fill="#0078d4">Explore →</text>
+                </g>
+
+                <!-- Connection: AI-102 to SC-200 -->
+                <path class="connection" d="M 600 1030 L 600 1080" />
+                <polygon class="arrow" points="600,1085 595,1075 605,1075" />
+
+                <!-- SC-200 -->
+                <g class="node" onclick="showLinks('sc200')">
+                    <rect class="node-bg" x="480" y="1090" width="240" height="90" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="480" y="1090" width="240" height="90" rx="12" fill="none" stroke="#0078d4" stroke-width="2" />
+                    <text class="node-icon" x="495" y="1130">🛡️</text>
+                    <text class="node-text" x="535" y="1125" font-size="15">SC-200</text>
+                    <text class="node-desc" x="535" y="1145">Security Analyst</text>
+                    <text class="node-desc" x="535" y="1162" fill="#0078d4">Explore →</text>
+                </g>
+
+                <!-- PHASE 3: EXPERT LEVEL -->
+                <rect class="phase-bg" x="300" y="1230" width="600" height="40" />
+                <text class="phase-label" x="600" y="1258" text-anchor="middle">Phase 3: Expert Certifications</text>
+
+                <!-- Connection: SC-200 to Phase 3 -->
+                <path class="connection" d="M 600 1180 L 600 1230" />
+                
+                <!-- Connection: Phase 3 to AZ-305 -->
+                <path class="connection" d="M 600 1270 L 600 1325" />
+                <polygon class="arrow" points="600,1330 595,1320 605,1320" />
+
+                <!-- AZ-305 -->
+                <g class="node" onclick="showLinks('az305')">
+                    <rect class="node-bg" x="480" y="1330" width="240" height="90" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="480" y="1330" width="240" height="90" rx="12" fill="none" stroke="#0078d4" stroke-width="2" />
+                    <text class="node-icon" x="495" y="1370">🏗️</text>
+                    <text class="node-text" x="535" y="1365" font-size="15">AZ-305</text>
+                    <text class="node-desc" x="535" y="1385">Solutions Architect</text>
+                    <text class="node-desc" x="535" y="1402" fill="#0078d4">Explore →</text>
+                </g>
+
+                <!-- Connection: AZ-305 to AZ-400 -->
+                <path class="connection" d="M 600 1420 L 600 1470" />
+                <polygon class="arrow" points="600,1475 595,1465 605,1465" />
+
+                <!-- AZ-400 -->
+                <g class="node" onclick="showLinks('az400')">
+                    <rect class="node-bg" x="480" y="1480" width="240" height="90" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="480" y="1480" width="240" height="90" rx="12" fill="none" stroke="#0078d4" stroke-width="2" />
+                    <text class="node-icon" x="495" y="1520">🚀</text>
+                    <text class="node-text" x="535" y="1515" font-size="15">AZ-400</text>
+                    <text class="node-desc" x="535" y="1535">DevOps Engineer</text>
+                    <text class="node-desc" x="535" y="1552" fill="#0078d4">Explore →</text>
+                </g>
+
+                <!-- PHASE 4: PREREQUISITES -->
+                <rect class="phase-bg" x="300" y="1620" width="600" height="40" />
+                <text class="phase-label" x="600" y="1648" text-anchor="middle">Phase 4: Foundation Skills</text>
+
+                <!-- Connection: AZ-400 to Linux -->
+                <path class="connection" d="M 600 1570 L 600 1710" />
+                <polygon class="arrow" points="600,1715 595,1705 605,1705" />
+
+                <!-- Linux -->
+                <g class="node" onclick="showLinks('linux')">
+                    <rect class="node-bg" x="480" y="1720" width="240" height="90" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="480" y="1720" width="240" height="90" rx="12" fill="none" stroke="#0078d4" stroke-width="2" />
+                    <text class="node-icon" x="495" y="1760">🐧</text>
+                    <text class="node-text" x="535" y="1755" font-size="15">Linux Basics</text>
+                    <text class="node-desc" x="535" y="1775">Foundation</text>
+                    <text class="node-desc" x="535" y="1792" fill="#0078d4">Explore →</text>
+                </g>
+
+                <!-- Connection: Linux to Python -->
+                <path class="connection" d="M 600 1810 L 600 1860" />
+                <polygon class="arrow" points="600,1865 595,1855 605,1855" />
+
+                <!-- Python -->
+                <g class="node" onclick="showLinks('python')">
+                    <rect class="node-bg" x="480" y="1870" width="240" height="90" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="480" y="1870" width="240" height="90" rx="12" fill="none" stroke="#0078d4" stroke-width="2" />
+                    <text class="node-icon" x="495" y="1910">🐍</text>
+                    <text class="node-text" x="535" y="1905" font-size="15">Python</text>
+                    <text class="node-desc" x="535" y="1925">Programming</text>
+                    <text class="node-desc" x="535" y="1942" fill="#0078d4">Explore →</text>
+                </g>
+
+                <!-- PHASE 5: HANDS-ON PRACTICE -->
+                <rect class="phase-bg" x="300" y="2010" width="600" height="40" />
+                <text class="phase-label" x="600" y="2038" text-anchor="middle">Phase 5: Hands-On Practice</text>
+
+                <!-- Connection: Python to Labs -->
+                <path class="connection" d="M 600 1960 L 600 2100" />
+                <polygon class="arrow" points="600,2105 595,2095 605,2095" />
+
+                <!-- Azure Labs -->
+                <g class="node" onclick="showLinks('labs')">
+                    <rect class="node-bg" x="460" y="2110" width="280" height="100" rx="12" fill="url(#nodeGradient)" />
+                    <rect class="node-border" x="460" y="2110" width="280" height="100" rx="12" fill="none" stroke="#0078d4" stroke-width="2" />
+                    <text class="node-icon" x="480" y="2155">🧪</text>
+                    <text class="node-text" x="530" y="2150" font-size="16">Azure PlayCloud Labs</text>
+                    <text class="node-desc" x="530" y="2172">Practical experience</text>
+                    <text class="node-desc" x="530" y="2190" fill="#0078d4">Click to explore →</text>
+                </g>
+            </svg>
+        </div>
+
+        <div id="linkOverlay" class="link-overlay">
+            <button class="close-overlay" onclick="closeOverlay()">×</button>
+            <div class="overlay-title" id="overlayTitle"></div>
+            <div class="overlay-links" id="overlayLinks"></div>
+        </div>
+
+        <script>
+            const resources = {
+                az900: {
+                    title: "☁️ AZ-900: Azure Fundamentals",
+                    links: [
+                        { text: "AZ-900 Practice Exams - $12.99", url: "https://portal.tutorialsdojo.com/product/az-900-microsoft-azure-fundamentals-practice-exams/", class: "link-premium" },
+                        { text: "AZ-900 Study Guide eBook - $4.99", url: "https://portal.tutorialsdojo.com/product/study-guide-ebook-az-900-microsoft-azure-fundamentals/", class: "link-premium" },
+                        { text: "FREE AZ-900 Practice Exam Sampler", url: "https://portal.tutorialsdojo.com/product/free-az-900-microsoft-azure-fundamentals-practice-exams-sampler/", class: "link-free" }
+                    ]
+                },
+                ai900: {
+                    title: "🤖 AI-900: Azure AI Fundamentals",
+                    links: [
+                        { text: "AI-900 Practice Exams - $12.99", url: "https://portal.tutorialsdojo.com/product/ai-900-microsoft-azure-ai-fundamentals-practice-exams/", class: "link-premium" },
+                        { text: "FREE AI-900 Practice Exam Sampler", url: "https://portal.tutorialsdojo.com/product/free-ai-900-microsoft-azure-ai-fundamentals-practice-exam-sampler/", class: "link-free" }
+                    ]
+                },
+                az104: {
+                    title: "⚙️ AZ-104: Azure Administrator",
+                    links: [
+                        { text: "AZ-104 Practice Exams - SALE $4.99", url: "https://portal.tutorialsdojo.com/product/az-104-microsoft-azure-administrator-practice-exams/", class: "link-premium" },
+                        { text: "AZ-104 Study Guide eBook - $6.99", url: "https://portal.tutorialsdojo.com/product/study-guide-ebook-az-104-microsoft-azure-administrator/", class: "link-premium" },
+                        { text: "FREE AZ-104 Practice Exam Sampler", url: "https://portal.tutorialsdojo.com/product/free-az-104-microsoft-azure-administrator-practice-exams-sampler/", class: "link-free" }
+                    ]
+                },
+                az204: {
+                    title: "👨‍💻 AZ-204: Azure Developer",
+                    links: [
+                        { text: "AZ-204 Practice Exams - $14.99", url: "https://portal.tutorialsdojo.com/product/az-204-microsoft-azure-developer-associate-practice-exams/", class: "link-premium" },
+                        { text: "FREE AZ-204 Practice Exam Sampler", url: "https://portal.tutorialsdojo.com/product/free-az-204-microsoft-azure-developer-associate-practice-exams-sampler/", class: "link-free" }
+                    ]
+                },
+                az500: {
+                    title: "🔐 AZ-500: Security Engineer",
+                    links: [
+                        { text: "AZ-500 Practice Exams - $14.99", url: "https://portal.tutorialsdojo.com/product/az-500-microsoft-azure-security-engineer-associate-practice-exams/", class: "link-premium" },
+                        { text: "FREE AZ-500 Practice Exam Sampler", url: "https://portal.tutorialsdojo.com/product/free-az-500-microsoft-azure-security-engineer-associate-practice-exams-sampler/", class: "link-free" }
+                    ]
+                },
+                ai102: {
+                    title: "🧠 AI-102: Azure AI Engineer",
+                    links: [
+                        { text: "AI-102 Practice Exams - $14.99", url: "https://portal.tutorialsdojo.com/product/ai-102-microsoft-azure-ai-engineer-associate-practice-exams/", class: "link-premium" },
+                        { text: "FREE AI-102 Practice Exam Sampler", url: "https://portal.tutorialsdojo.com/product/free-ai-102-microsoft-azure-ai-engineer-associate-practice-exams-sampler/", class: "link-free" }
+                    ]
+                },
+                sc200: {
+                    title: "🛡️ SC-200: Security Operations Analyst",
+                    links: [
+                        { text: "SC-200 Practice Exams - $14.99", url: "https://portal.tutorialsdojo.com/product/sc-200-microsoft-security-operations-analyst-associate-practice-exams/", class: "link-premium" },
+                        { text: "FREE SC-200 Practice Exam Sampler", url: "https://portal.tutorialsdojo.com/product/free-sc-200-microsoft-security-operations-analyst-associate-practice-exams-sampler/", class: "link-free" }
+                    ]
+                },
+                az305: {
+                    title: "🏗️ AZ-305: Solutions Architect Expert",
+                    links: [
+                        { text: "AZ-305 Practice Exams - $14.99", url: "https://portal.tutorialsdojo.com/product/az-305-designing-microsoft-azure-infrastructure-solutions-practice-exams/", class: "link-premium" },
+                        { text: "FREE AZ-305 Practice Exam Sampler", url: "https://portal.tutorialsdojo.com/product/free-az-305-designing-microsoft-azure-infrastructure-solutions-practice-exam-sampler/", class: "link-free" }
+                    ]
+                },
+                az400: {
+                    title: "🚀 AZ-400: DevOps Engineer Expert",
+                    links: [
+                        { text: "AZ-400 Practice Exams - $14.99", url: "https://portal.tutorialsdojo.com/product/az-400-microsoft-azure-devops-engineer-expert-practice-exams/", class: "link-premium" },
+                        { text: "FREE AZ-400 Practice Exam Sampler", url: "https://portal.tutorialsdojo.com/product/free-az-400-microsoft-azure-devops-engineer-expert-practice-exams-sampler/", class: "link-free" }
+                    ]
+                },
+                linux: {
+                    title: "🐧 Linux Basics",
+                    links: [
+                        { text: "Linux for Beginners with Hands-On Labs", url: "https://portal.tutorialsdojo.com/courses/linux-for-beginners-with-hands-on-labs/", class: "link-free" },
+                        { text: "Bash Scripting for Beginners", url: "https://portal.tutorialsdojo.com/courses/bash-scripting-for-beginners-with-hands-on-labs/", class: "link-free" },
+                        { text: "Learn Linux - TechKubo", url: "https://techkubo.com/tutorials/linux/", class: "link-free" }
+                    ]
+                },
+                python: {
+                    title: "🐍 Python Programming",
+                    links: [
+                        { text: "Python for Beginners with Hands-On Labs", url: "https://portal.tutorialsdojo.com/courses/python-for-beginners-with-hands-on-labs/", class: "link-free" },
+                        { text: "Learn Python - TechKubo", url: "https://techkubo.com/tutorials/python/", class: "link-free" }
+                    ]
+                },
+                labs: {
+                    title: "🧪 Azure PlayCloud Labs",
+                    links: [
+                        { text: "Azure PlayCloud Labs - From $17.99/mo", url: "https://portal.tutorialsdojo.com/product/azure-playcloud-labs/", class: "link-lab" }
+                    ]
+                }
+            };
+
+            function showLinks(nodeId) {
+                const overlay = document.getElementById('linkOverlay');
+                const title = document.getElementById('overlayTitle');
+                const linksContainer = document.getElementById('overlayLinks');
+                
+                const resource = resources[nodeId];
+                if (!resource) return;
+                
+                title.textContent = resource.title;
+                
+                linksContainer.innerHTML = '';
+                resource.links.forEach(link => {
+                    const a = document.createElement('a');
+                    a.href = link.url;
+                    a.target = '_blank';
+                    a.className = `overlay-link ${link.class}`;
+                    
+                    const text = document.createElement('span');
+                    text.textContent = link.text;
+                    a.appendChild(text);
+                    
+                    const badge = document.createElement('span');
+                    badge.className = 'provider-badge';
+                    badge.textContent = 'Tutorials Dojo';
+                    a.appendChild(badge);
+                    
+                    linksContainer.appendChild(a);
+                });
+                
+                overlay.classList.add('active');
+            }
+
+            function closeOverlay() {
+                document.getElementById('linkOverlay').classList.remove('active');
+            }
+
+            document.addEventListener('click', function(event) {
+                const overlay = document.getElementById('linkOverlay');
+                if (event.target === overlay) {
+                    closeOverlay();
+                }
+            });
+
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
+                    closeOverlay();
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>
